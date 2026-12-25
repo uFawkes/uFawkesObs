@@ -50,7 +50,7 @@ jobs:
         # Advisory: provider errors stay visible in the log/artifact but don't
         # paint the check red.
         continue-on-error: true
-        uses: alibaba/open-code-review@9cb5ae13aa2a842e0f03e5638e5ac2f00df56931 # v1.14.14
+        uses: alibaba/open-code-review@814bc27283301154d6cc056709fe1df8de157870 # v1.14.15
         with:
           llm_url: https://integrate.api.nvidia.com/v1
           llm_auth_token: ${{ secrets.NVIDIA_API_KEY }}
