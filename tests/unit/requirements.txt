@@ -14,5 +14,5 @@ PyYAML==6.0.4
 jsonschema==4.26.0
 yamllint==1.38.0
 aiosqlite==0.22.1
-fastapi==0.167.0
+fastapi==0.168.3
 requests==2.34.2
