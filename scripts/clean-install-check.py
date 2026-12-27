@@ -52,6 +52,10 @@ MAY_BE_EMPTY = {
     ): "no client errors yet",
 }
 
+# The shortest range a default dashboard opens with. Some services only log when
+# they start, so a shorter look back misses them after the soak.
+LOOK_BACK = "1h"
+
 # Panels that list alerts run no query of their own.
 QUERYLESS_TYPES = {"row", "text", "alertlist"}
 
@@ -89,7 +93,7 @@ def template_values(dashboard: dict, datasources: dict) -> dict:
 
 def substitute(text: str, values: dict) -> str:
     text = re.sub(r"\$\{?__(rate_)?interval\}?", "5m", text)
-    text = re.sub(r"\$\{?__range\}?", "30m", text)
+    text = re.sub(r"\$\{?__range\}?", LOOK_BACK, text)
     for name, value in values.items():
         text = re.sub(
             rf"\$\{{{name}(:\w+)?\}}|\${name}\b", value.replace("\\", r"\\"), text
@@ -197,7 +201,7 @@ def empty_panels(grafana: str, auth: str) -> list:
                 }
                 query.update(intervalMs=15000, maxDataPoints=200)
                 queries.append(query)
-            body = {"queries": queries, "from": "now-30m", "to": "now"}
+            body = {"queries": queries, "from": f"now-{LOOK_BACK}", "to": "now"}
             rows, error = read_result(get_json(f"{grafana}/api/ds/query", body, auth))
             if not rows and not may_be_empty(title, panel["title"]):
                 empty.append(

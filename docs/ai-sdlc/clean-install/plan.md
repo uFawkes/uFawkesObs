@@ -31,7 +31,7 @@ something when something is wrong. Everything else that is empty fails.
 
 ## Known result
 
-The first run fails, and it should: on `main` (4f14faa) 59 default panels are
+The first run fails, and it should: on `main` (4f14faa) 58 default panels are
 empty and two AI alerts fire. #840 and #841 fix them. This plan adds the
 check, not the fixes.
 

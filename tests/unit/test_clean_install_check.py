@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,6 +36,18 @@ def test_variables_are_replaced_and_query_ones_match_anything() -> None:
     assert values == {"ds": "prom", "job": ".+", "svc": ".*", "team": "core"}
     expr = 'rate(x{job=~"$job",t="${team}"}[$__rate_interval])'
     assert check.substitute(expr, values) == 'rate(x{job=~".+",t="core"}[5m])'
+
+
+def test_it_looks_back_as_far_as_the_shortest_default_dashboard() -> None:
+    files = [
+        *ROOT.glob("dashboards/**/*.json"),
+        *ROOT.glob("config/grafana/dashboards/*.json"),
+    ]
+    opens = {json.loads(f.read_text())["time"]["from"] for f in files}
+    hours = {"h": 1, "d": 24}
+    assert min(int(o[4:-1]) * hours[o[-1]] for o in opens) == 1
+    assert check.LOOK_BACK == "1h"
+    assert check.substitute("x[$__range]", {}) == "x[1h]"
 
 
 def test_panels_inside_rows_are_found_and_queryless_ones_skipped() -> None:
