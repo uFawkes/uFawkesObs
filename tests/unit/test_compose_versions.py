@@ -31,7 +31,7 @@ EXPECTED_VERSIONS: dict[str, str] = {
     "alertmanager": "prom/alertmanager:v0.34.1",
     "tempo": "grafana/tempo:2.10.5",
     "loki": "grafana/loki:3.6.17",
-    "alloy": "grafana/alloy:v1.14.2",
+    "alloy": "grafana/alloy:v1.22.1",
     "grafana": "grafana/grafana:12.4.14",
 }
 
