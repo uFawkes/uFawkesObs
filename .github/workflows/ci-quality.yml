@@ -217,11 +217,17 @@ jobs:
           TRIVY_JAVA_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-java-db:1
         run: |
           set -euo pipefail
-          docker compose --env-file .env.example --profile '*' config --images | grep / | sort -u | \
-            while read -r img; do
-              echo "── $img"
-              trivy image --quiet --severity CRITICAL --ignore-unfixed --exit-code 1 "$img"
-            done
+          images="$(docker compose --env-file .env.example --profile '*' config --images | grep / | sort -u)"
+          failed=()
+          # Scan every image before failing, so one run names all the bad ones.
+          for img in $images; do
+            echo "── $img"
+            trivy image --quiet --severity CRITICAL --ignore-unfixed --exit-code 1 "$img" || failed+=("$img")
+          done
+          if ((${#failed[@]})); then
+            printf '::error::%s has a fixable CRITICAL, or could not be scanned\n' "${failed[@]}"
+            exit 1
+          fi
 
       - name: job-finish
         if: always()
