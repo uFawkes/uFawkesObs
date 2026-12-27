@@ -13,13 +13,13 @@
 
 ## What's Running (All 7 Core Services)
 
-✅ **Prometheus** (v3.5.4) - Metrics database
+✅ **Prometheus** (v3.13.7) - Metrics database
 ✅ **Loki** (v3.6.17) - Log storage
-✅ **Tempo** (v2.10.5) - Trace storage
+✅ **Tempo** (v2.10.11) - Trace storage
 ✅ **Grafana** (v10.4.5) - Visualization
 ✅ **OTel Collector** (v0.162.0) - Telemetry ingestion
 ✅ **Alertmanager** (v0.27.0) - Alert routing
-✅ **Alloy** (v1.12.2) - Log shipper (Docker container logs → Loki)
+✅ **Alloy** (v1.22.1) - Log shipper (Docker container logs → Loki)
 
 ---
 
@@ -56,7 +56,7 @@ their raw SDK names. See `apps/telemetry-generator/README.md`.
 
 ### 2. LOGS ✅
 
-**Source:** Docker containers via Grafana Alloy (v1.12.2)
+**Source:** Docker containers via Grafana Alloy (v1.22.1)
 **What:** Stdout/stderr from all running containers
 
 **Containers Being Logged:**
