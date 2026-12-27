@@ -97,7 +97,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "refId": "A"
         }
       ],
@@ -157,7 +157,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "predict_linear(sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))[7d:5m], 7*24*3600)",
+          "expr": "predict_linear(sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))[7d:5m], 7*24*3600)",
           "refId": "A"
         }
       ],
@@ -217,7 +217,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "predict_linear(sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))[30d:5m], 30*24*3600)",
+          "expr": "predict_linear(sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))[30d:5m], 30*24*3600)",
           "refId": "A"
         }
       ],
@@ -285,7 +285,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "(sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[7d])) - sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[7d] offset 7d))) / sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[7d] offset 7d))",
+          "expr": "(sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[7d])) - sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[7d] offset 7d))) / sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[7d] offset 7d))",
           "refId": "A"
         }
       ],
@@ -396,7 +396,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "legendFormat": "current",
           "refId": "A"
         },
@@ -405,7 +405,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "predict_linear(sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))[7d:5m], 7*24*3600)",
+          "expr": "predict_linear(sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))[7d:5m], 7*24*3600)",
           "legendFormat": "predict 7d",
           "refId": "B"
         },
@@ -414,7 +414,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "predict_linear(sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))[30d:5m], 30*24*3600)",
+          "expr": "predict_linear(sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))[30d:5m], 30*24*3600)",
           "legendFormat": "predict 30d",
           "refId": "C"
         }
@@ -1145,7 +1145,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (instance) (rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum by (instance) (rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "legendFormat": "{{instance}}",
           "refId": "A"
         }

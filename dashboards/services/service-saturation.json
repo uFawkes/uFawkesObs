@@ -202,7 +202,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "CPU throttling if available",
+      "description": "1-minute load divided by CPU count. Above 1, work is waiting for a CPU.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -248,7 +248,7 @@
               }
             ]
           },
-          "unit": "s"
+          "unit": "percentunit"
         },
         "overrides": []
       },
@@ -281,12 +281,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (instance) (rate(container_cpu_cfs_throttled_seconds_total{container=~\"$service\"}[5m]))",
+          "expr": "node_load1 / on(instance) count by (instance) (node_cpu_seconds_total{mode=\"idle\"})",
           "legendFormat": "{{instance}}",
           "refId": "A"
         }
       ],
-      "title": "CPU Throttling",
+      "title": "Host Load per CPU",
       "type": "timeseries"
     },
     {
@@ -1036,7 +1036,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Work queue depth (if instrumented)",
+      "description": "Batches waiting in the collector to be sent",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1115,12 +1115,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (instance) (workqueue_depth{job=~\"$service\",instance=~\"$instance\"})",
-          "legendFormat": "{{instance}}",
+          "expr": "sum by (exporter) (otelcol_exporter_queue_size)",
+          "legendFormat": "{{exporter}}",
           "refId": "A"
         }
       ],
-      "title": "Work Queue Depth",
+      "title": "Export Queue Depth",
       "type": "timeseries"
     },
     {
@@ -1128,7 +1128,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Connection pool usage (if instrumented)",
+      "description": "HTTP requests being served right now",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1207,21 +1207,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (instance) (pool_connections_open{job=~\"$service\",instance=~\"$instance\"})",
-          "legendFormat": "open - {{instance}}",
+          "expr": "sum by (job) (app_metrics_http_server_active_requests{job=~\"$service\",instance=~\"$instance\"})",
+          "legendFormat": "{{job}}",
           "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (instance) (pool_connections_idle{job=~\"$service\",instance=~\"$instance\"})",
-          "legendFormat": "idle - {{instance}}",
-          "refId": "B"
         }
       ],
-      "title": "Connection Pool Usage",
+      "title": "Requests in Progress",
       "type": "timeseries"
     }
   ],

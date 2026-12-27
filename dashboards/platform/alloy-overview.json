@@ -245,7 +245,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Collector uptime",
+      "description": "Alloy uptime",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -301,7 +301,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "max(process_uptime_seconds{job=~\".*otel.*\"})",
+          "expr": "time() - max(alloy_resources_process_start_time_seconds)",
           "refId": "A"
         }
       ],
@@ -326,7 +326,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Dropped spans by processor",
+      "description": "Spans the collector refused, by receiver",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -406,12 +406,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_processor_dropped_spans[5m])) by (processor)",
-          "legendFormat": "{{processor}}",
+          "expr": "sum(rate(otelcol_receiver_refused_spans[5m])) by (receiver)",
+          "legendFormat": "{{receiver}}",
           "refId": "A"
         }
       ],
-      "title": "Dropped Spans",
+      "title": "Refused Spans",
       "type": "timeseries"
     },
     {
@@ -419,7 +419,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Dropped metric points by processor",
+      "description": "Metric points the collector refused, by receiver",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -499,12 +499,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_processor_dropped_metric_points[5m])) by (processor)",
-          "legendFormat": "{{processor}}",
+          "expr": "sum(rate(otelcol_receiver_refused_metric_points[5m])) by (receiver)",
+          "legendFormat": "{{receiver}}",
           "refId": "A"
         }
       ],
-      "title": "Dropped Metrics",
+      "title": "Refused Metrics",
       "type": "timeseries"
     },
     {
@@ -605,7 +605,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_exporter_send_failed_spans[5m])) by (exporter)",
+          "expr": "sum(rate(otelcol_exporter_send_failed_spans[5m])) by (exporter) or vector(0)",
           "legendFormat": "{{exporter}}",
           "refId": "A"
         }
@@ -698,7 +698,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_exporter_send_failed_metric_points[5m])) by (exporter)",
+          "expr": "sum(rate(otelcol_exporter_send_failed_metric_points[5m])) by (exporter) or vector(0)",
           "legendFormat": "{{exporter}}",
           "refId": "A"
         }
@@ -924,7 +924,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "CPU usage of collector process",
+      "description": "CPU usage of the Alloy process",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1005,7 +1005,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "rate(process_cpu_seconds_total{job=~\".*otel.*\"}[5m])",
+          "expr": "rate(alloy_resources_process_cpu_seconds_total[5m])",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }
@@ -1018,7 +1018,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Memory usage of collector process",
+      "description": "Memory of the Alloy process",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1099,7 +1099,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "process_resident_memory_bytes{job=~\".*otel.*\"}",
+          "expr": "alloy_resources_process_resident_memory_bytes",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }

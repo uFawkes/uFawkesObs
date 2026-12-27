@@ -175,7 +175,7 @@
       "pluginVersion": "10.4.2",
       "targets": [
         {
-          "expr": "sum(rate({job=\"docker\"}[5m])) by (compose_service)",
+          "expr": "sum(rate({compose_service=~\".+\"}[5m])) by (compose_service)",
           "legendFormat": "{{compose_service}}",
           "refId": "A"
         }
