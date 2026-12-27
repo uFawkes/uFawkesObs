@@ -44,7 +44,7 @@ Feature: ADR and Docs Sync (M1.5)
   Scenario: obs-stack SKILL.md references correct Prometheus version
     Given the file ".agents/skills/obs-stack/SKILL.md" exists
     When I check the content of ".agents/skills/obs-stack/SKILL.md"
-    Then it should contain "v3.5.4"
+    Then it should contain "v3.13.7"
 
   Scenario: obs-stack SKILL.md references correct Loki version
     When I check the content of ".agents/skills/obs-stack/SKILL.md"

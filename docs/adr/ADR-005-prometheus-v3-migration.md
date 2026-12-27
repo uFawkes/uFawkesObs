@@ -5,6 +5,10 @@
 **Deciders:** uFawkesObs maintainers
 **Issue:** [#132](https://github.com/paruff/uFawkesObs/issues/132) — OBS-VER-05
 
+**Update (2026-12-27):** the stack now runs 3.13.7, the next LTS line planned
+below. 3.5 left support in July 2026 and its last release (3.5.5) still carries
+CVE-2026-37236. The rest of this ADR records the original 2.55.1 → 3.5.4 decision.
+
 ---
 
 ## Context
