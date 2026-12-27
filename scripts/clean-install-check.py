@@ -37,6 +37,8 @@ OPTIONAL_DASHBOARDS = {
 
 # Panels that a healthy new install may leave empty, and why.
 MAY_BE_EMPTY = {
+    ("Platform - Alertmanager Overview", "Notification Latency"): "no alert sent yet",
+    ("Platform - Alertmanager Overview", "Nflog Query Duration"): "no alert sent yet",
     ("Platform - Loki Overview", "Query Latency"): "no log query yet",
     ("Platform - Tempo Overview", "Query Frontend Duration"): "no trace query yet",
     ("Platform - Tempo Overview", "Trace Search Duration"): "no trace search yet",
