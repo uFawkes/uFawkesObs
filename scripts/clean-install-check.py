@@ -40,6 +40,7 @@ MAY_BE_EMPTY = {
     ("Platform - Alertmanager Overview", "Notification Latency"): "no alert sent yet",
     ("Platform - Alertmanager Overview", "Nflog Query Duration"): "no alert sent yet",
     ("Platform - Loki Overview", "Query Latency"): "no log query yet",
+    ("Platform - Loki Overview", "Query Rate by Route"): "no log query yet",
     ("Platform - Tempo Overview", "Query Frontend Duration"): "no trace query yet",
     ("Platform - Tempo Overview", "Trace Search Duration"): "no trace search yet",
     ("Service - Capacity", "WoW Growth Rate"): "needs two weeks of data",
