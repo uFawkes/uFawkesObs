@@ -35,8 +35,12 @@ OPTIONAL_DASHBOARDS = {
     "Woodpecker CI": "needs uFawkesPipe's Woodpecker server",
 }
 
-# Panels that show something only when something is wrong.
-EMPTY_WHEN_HEALTHY = {
+# Panels that a healthy new install may leave empty, and why.
+MAY_BE_EMPTY = {
+    ("Platform - Loki Overview", "Query Latency"): "no log query yet",
+    ("Platform - Tempo Overview", "Query Frontend Duration"): "no trace query yet",
+    ("Platform - Tempo Overview", "Trace Search Duration"): "no trace search yet",
+    ("Service - Capacity", "WoW Growth Rate"): "needs two weeks of data",
     ("Platform - Global Health", "Critical Alerts"): "no critical alert firing",
     ("Platform - Prometheus Overview", "Failed Scrapes"): "every target is up",
     ("Service - Error Analysis", "4xx Error Rate"): "no client errors yet",
@@ -73,7 +77,9 @@ def template_values(dashboard: dict, datasources: dict) -> dict:
             ]
             values[var["name"]] = uids[0] if uids else ""
         elif var["type"] == "query" or current in ("$__all", "All", None, "", []):
-            values[var["name"]] = ".+"  # Loki rejects a matcher that can be empty
+            # What "All" becomes in Grafana. Without an allValue Grafana lists the
+            # values it found, so a series that lacks the label must not match.
+            values[var["name"]] = var.get("allValue") or ".+"
         else:
             values[var["name"]] = str(current)
     return values
@@ -99,18 +105,19 @@ def query_panels(dashboard: dict) -> list:
 
 
 def read_result(response: dict) -> tuple[int, str]:
-    """Rows returned, and the first error if there was one."""
+    """Points with a value, and the first error if there was one."""
     rows, error = 0, response.get("message", "")
     for result in response.get("results", {}).values():
         error = error or result.get("error", "")
         for frame in result.get("frames") or []:
-            values = frame.get("data", {}).get("values") or []
-            rows += len(values[0]) if values else 0
+            columns = frame.get("data", {}).get("values") or []
+            # The first column is the time. A NaN arrives as null and draws nothing.
+            rows += sum(v is not None for column in columns[1:] for v in column)
     return rows, error
 
 
 def may_be_empty(dashboard: str, panel: str) -> bool:
-    return dashboard in OPTIONAL_DASHBOARDS or (dashboard, panel) in EMPTY_WHEN_HEALTHY
+    return dashboard in OPTIONAL_DASHBOARDS or (dashboard, panel) in MAY_BE_EMPTY
 
 
 def bad_containers(containers: list) -> list:

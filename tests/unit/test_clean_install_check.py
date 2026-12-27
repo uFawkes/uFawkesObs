@@ -21,12 +21,18 @@ def test_variables_are_replaced_and_query_ones_match_anything() -> None:
             "list": [
                 {"name": "ds", "type": "datasource", "query": "prometheus"},
                 {"name": "job", "type": "query", "current": {"value": "$__all"}},
+                {
+                    "name": "svc",
+                    "type": "query",
+                    "allValue": ".*",
+                    "current": {"value": "$__all"},
+                },
                 {"name": "team", "type": "custom", "current": {"value": "core"}},
             ]
         }
     }
     values = check.template_values(dashboard, DS)
-    assert values == {"ds": "prom", "job": ".+", "team": "core"}
+    assert values == {"ds": "prom", "job": ".+", "svc": ".*", "team": "core"}
     expr = 'rate(x{job=~"$job",t="${team}"}[$__rate_interval])'
     assert check.substitute(expr, values) == 'rate(x{job=~".+",t="core"}[5m])'
 
@@ -49,6 +55,7 @@ def test_result_with_no_values_is_empty_and_errors_are_reported() -> None:
         return {"results": {"A": {"frames": [{"data": {"values": values}}]}}}
 
     assert check.read_result(frame([[1], [2]])) == (1, "")
+    assert check.read_result(frame([[1, 2], [None, None]])) == (0, "")
     assert check.read_result(frame([])) == (0, "")
     assert check.read_result({"results": {"A": {"error": "bad query"}}}) == (
         0,
@@ -57,7 +64,7 @@ def test_result_with_no_values_is_empty_and_errors_are_reported() -> None:
 
 
 def test_only_listed_panels_may_be_empty() -> None:
-    title, panel = next(iter(check.EMPTY_WHEN_HEALTHY))
+    title, panel = next(iter(check.MAY_BE_EMPTY))
     assert check.may_be_empty(title, panel)
     assert check.may_be_empty(next(iter(check.OPTIONAL_DASHBOARDS)), "anything")
     assert not check.may_be_empty(title, "another panel")
@@ -94,5 +101,5 @@ def test_optional_and_excused_names_exist_in_the_repo() -> None:
         data = json.loads(path.read_text())
         found[data.get("title")] = {p.get("title") for p in check.query_panels(data)}
     assert set(check.OPTIONAL_DASHBOARDS) <= set(found)
-    for title, panel in check.EMPTY_WHEN_HEALTHY:
+    for title, panel in check.MAY_BE_EMPTY:
         assert panel in found[title]
