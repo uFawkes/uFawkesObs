@@ -20,8 +20,8 @@ metadata:
 | Tempo          | 2.10.11  | 3200/9095/9411/14250/14268 | 3200/9095/9411/14250/14268 | `config/tempo/tempo.yaml`                |
 | Loki           | 3.6.17   | 3100/9096            | 3100/9096             | `config/loki/loki.yaml`                          |
 | Alloy          | v1.22.1  | 12345                | 12345                | `config/alloy/config.river`                      |
-| Grafana        | 12.3.7   | 3000                 | 3000                 | `config/grafana/` (provisioning)                 |
-| Node Exporter  | v1.8.1   | 9100                 | 9100                 | — (no custom config)                             |
+| Grafana        | 12.4.14  | 3000                 | 3000                 | `config/grafana/` (provisioning)                 |
+| Node Exporter  | v1.12.1  | 9100                 | 9100                 | — (no custom config)                             |
 
 ## Key Ports by Function
 
