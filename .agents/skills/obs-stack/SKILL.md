@@ -15,13 +15,13 @@ metadata:
 | Service        | Version  | Internal port        | Host port            | Config file                                      |
 | -------------- | -------- | -------------------- | -------------------- | ------------------------------------------------ |
 | OTel Collector | 0.162.0  | 4317/4318/8888/8889  | 4317/4318/8888/8889  | `config/otel/collector.yaml`                     |
-| Prometheus     | v3.5.4   | 9090                 | 9090                 | `config/prometheus/prometheus.yaml`              |
+| Prometheus     | v3.13.7  | 9090                 | 9090                 | `config/prometheus/prometheus.yaml`              |
 | Alertmanager   | v0.34.1  | 9093                 | 9093                 | `config/alertmanager/alertmanager.yml`           |
-| Tempo          | 2.10.5   | 3200/9095/9411/14250/14268 | 3200/9095/9411/14250/14268 | `config/tempo/tempo.yaml`                |
+| Tempo          | 2.10.11  | 3200/9095/9411/14250/14268 | 3200/9095/9411/14250/14268 | `config/tempo/tempo.yaml`                |
 | Loki           | 3.6.17   | 3100/9096            | 3100/9096             | `config/loki/loki.yaml`                          |
-| Alloy          | v1.12.2  | 12345                | 12345                | `config/alloy/config.river`                      |
-| Grafana        | 12.3.7   | 3000                 | 3000                 | `config/grafana/` (provisioning)                 |
-| Node Exporter  | v1.8.1   | 9100                 | 9100                 | — (no custom config)                             |
+| Alloy          | v1.22.1  | 12345                | 12345                | `config/alloy/config.river`                      |
+| Grafana        | 12.4.14  | 3000                 | 3000                 | `config/grafana/` (provisioning)                 |
+| Node Exporter  | v1.12.1  | 9100                 | 9100                 | — (no custom config)                             |
 
 ## Key Ports by Function
 

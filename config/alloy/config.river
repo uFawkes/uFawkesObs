@@ -33,10 +33,22 @@ discovery.relabel "docker_labels" {
   }
 }
 
+// The stream name (stdout or stderr) only exists as a __meta_ label, so it has
+// to be copied while the source still has it.
+loki.relabel "docker_stream" {
+  forward_to = []
+
+  rule {
+    source_labels = ["__meta_docker_container_log_stream"]
+    target_label  = "stream"
+  }
+}
+
 loki.source.docker "containers" {
-  host       = "unix:///var/run/docker.sock"
-  targets    = discovery.relabel.docker_labels.output
-  forward_to = [loki.process.containers.receiver]
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.relabel.docker_labels.output
+  forward_to    = [loki.process.containers.receiver]
+  relabel_rules = loki.relabel.docker_stream.rules
 }
 
 loki.process "containers" {

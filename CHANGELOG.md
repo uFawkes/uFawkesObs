@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0](https://github.com/uFawkes/uFawkesObs/compare/v1.1.0...v1.2.0) (2026-12-28)
+
+
+### Added
+
+* compose.nas.yaml for deploying on the home-lab NAS with Arcane ([#786](https://github.com/uFawkes/uFawkesObs/issues/786)) ([9d54d2a](https://github.com/uFawkes/uFawkesObs/commit/9d54d2af00d959839037d2f60b1c5b43e01f5520))
+* **scripts:** prove a clean install, and fix version drift ([#837](https://github.com/uFawkes/uFawkesObs/issues/837)) ([#838](https://github.com/uFawkes/uFawkesObs/issues/838)) ([e4890e0](https://github.com/uFawkes/uFawkesObs/commit/e4890e0ebabfbc3c3becdf81028720723f272d0e))
+
+
+### Fixed
+
+* **ci:** check Python format with ruff in the pre-merge lint ([#785](https://github.com/uFawkes/uFawkesObs/issues/785)) ([bbeeb37](https://github.com/uFawkes/uFawkesObs/commit/bbeeb37b77f9243d0adba888a7d5b4b55ac745d3))
+* **ci:** pin the lint reusable past the JS-only crash ([#347](https://github.com/uFawkes/uFawkesObs/issues/347)) ([#787](https://github.com/uFawkes/uFawkesObs/issues/787)) ([d67e73b](https://github.com/uFawkes/uFawkesObs/commit/d67e73b0de63b67884bad20750cf5351f2d54ca4))
+* **ci:** use uFawkes workflows and clear CVE-2026-37236 ([#835](https://github.com/uFawkes/uFawkesObs/issues/835)) ([ac9937e](https://github.com/uFawkes/uFawkesObs/commit/ac9937eda0cb2688bdacef00152e468e9ab1e42c))
+* fail the pipeline gate on non-success, pin the deploy host key, and make DORA ingest idempotent ([#788](https://github.com/uFawkes/uFawkesObs/issues/788)) ([85f4def](https://github.com/uFawkes/uFawkesObs/commit/85f4defa06b015269ee31ba2350a3a27e6e54f24))
+* **grafana:** show data on the empty default panels ([#841](https://github.com/uFawkes/uFawkesObs/issues/841)) ([78cb60d](https://github.com/uFawkes/uFawkesObs/commit/78cb60d2bc83d8fa9122e32a4a389654eb40924b))
+* **prometheus:** stop two AI alerts firing on a quiet install ([#840](https://github.com/uFawkes/uFawkesObs/issues/840)) ([b53e8f2](https://github.com/uFawkes/uFawkesObs/commit/b53e8f22943d47a8d27deb7bc364abfa5e49a766))
+* remediate OCR scan findings ([#807](https://github.com/uFawkes/uFawkesObs/issues/807)) ([9de96de](https://github.com/uFawkes/uFawkesObs/commit/9de96deb0dcb01b3f87e5e67c68d77f43f3cab10))
+* remediate ponytail audit findings ([#805](https://github.com/uFawkes/uFawkesObs/issues/805)) ([76c24cc](https://github.com/uFawkes/uFawkesObs/commit/76c24cc924dd47ee3b3d55ba337f533e5d69d77d))
+* resolve the remaining repository-audit findings ([#804](https://github.com/uFawkes/uFawkesObs/issues/804)) ([7071b9d](https://github.com/uFawkes/uFawkesObs/commit/7071b9d5124fe2cf64951f54b4d0ad0f7162a407))
+* **security:** load the default gitleaks rules ([#833](https://github.com/uFawkes/uFawkesObs/issues/833)) ([4f14faa](https://github.com/uFawkes/uFawkesObs/commit/4f14faabab23ce4f60e25f20c743cac03440a725))
+
+
+### Docs
+
+* review the AI policy for the quarter ([#842](https://github.com/uFawkes/uFawkesObs/issues/842)) ([6ff62e7](https://github.com/uFawkes/uFawkesObs/commit/6ff62e7c91c202914bf65fcc20c6cc80c006a783))
+
+
+### Chores
+
+* **ci:** bump uFawkesPipe hooks to v3.1.0 ([#763](https://github.com/uFawkes/uFawkesObs/issues/763)) ([2c7ff3c](https://github.com/uFawkes/uFawkesObs/commit/2c7ff3c7fa1f09b451f257e99aee67a13d783e4d))
+* **ci:** bump uFawkesPipe reusables to v3.1.0 ([#761](https://github.com/uFawkes/uFawkesObs/issues/761)) ([ac55bc8](https://github.com/uFawkes/uFawkesObs/commit/ac55bc8a4e22e2bb0b402e4a051cd2a63699e8d9))
+* **opencode:** update the shift-left plugin to Pipe v3.1.0 ([#764](https://github.com/uFawkes/uFawkesObs/issues/764)) ([45829e5](https://github.com/uFawkes/uFawkesObs/commit/45829e53870c60d3a54f6b6bfca33d695080e4da))
+* **scripts:** delete the unused deployment event schema copy ([#839](https://github.com/uFawkes/uFawkesObs/issues/839)) ([c7983b1](https://github.com/uFawkes/uFawkesObs/commit/c7983b121138fc1f4429b7e770ac11807d0fa177))
+
 ## [1.1.0](https://github.com/paruff/uFawkesObs/compare/v1.0.1...v1.1.0) (2026-11-22)
 
 

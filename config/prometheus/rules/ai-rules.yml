@@ -242,7 +242,8 @@ groups:
 
   # AI capability alerting rules
   # All alerts have category: ai-capability label
-  # All alerts have paired absent() guards
+  # All alerts have paired absent() guards. A guard fires only if AI metrics
+  # arrived in the last day and then stopped: a default install sends none.
   - name: ai_capability_alerts
     interval: 60s
     rules:
@@ -265,6 +266,7 @@ groups:
       - alert: AILLMLatencyHighAbsent
         expr: |
           absent(ai:llm_request_latency_p99:seconds)
+          and on() (count(last_over_time(app_metrics_gen_ai_client_operation_duration_seconds_count[1d])) > 0)
         for: 5m
         labels:
           severity: warning
@@ -356,6 +358,7 @@ groups:
       - alert: AITokenBudgetHighAbsent
         expr: |
           absent(ai:token_usage_rate:per_minute)
+          and on() (count(last_over_time(app_metrics_gen_ai_client_token_usage_sum[1d])) > 0)
         for: 5m
         labels:
           severity: warning
