@@ -28,7 +28,7 @@
 ## AILLMLatencyHighAbsent
 
 **Severity:** warning
-**Expression:** `absent(ai:llm_request_latency_p99:seconds)` for 5m
+**Expression:** `absent(ai:llm_request_latency_p99:seconds)` for 5m, only if LLM metrics arrived in the last day
 
 **What it means:** The LLM latency recording rule is not producing any data. AI SDK telemetry may not be flowing.
 
@@ -109,7 +109,7 @@
 ## AITokenBudgetHighAbsent
 
 **Severity:** warning
-**Expression:** `absent(ai:token_usage_rate:per_minute)` for 5m
+**Expression:** `absent(ai:token_usage_rate:per_minute)` for 5m, only if token metrics arrived in the last day
 
 **What it means:** The token usage rate metric is absent. AI SDK telemetry may not be flowing.
 

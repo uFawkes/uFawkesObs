@@ -14,6 +14,10 @@
 4. `alerts.yml`: OTel memory/CPU rules use `otelcol_process_*`;
    `PrometheusSlowQueries` reads the summary metric; storage-full ignores a
    retention limit of 0.
+5. `ai-rules.yml`: `AILLMLatencyHighAbsent` and `AITokenBudgetHighAbsent` fire
+   only if AI metrics arrived in the last day and then stopped (#762 question 3).
+6. `config.river`: Alloy copies the Docker stream name onto each log line, so
+   dashboards can tell stderr from stdout again.
 
 ## Verification Strategy
 
@@ -23,5 +27,6 @@
 | dora-api only scraped under the dora profile | No `dora-api` target by default; target `up` when run | throwaway Prometheus plus a fake `dora-api` container        |
 | DORA absent guards still target raw series  | Expression is `absent(<raw>)` plus the dora-api gate  | `tests/unit/test_dora_metrics_alerts.py`                     |
 | Scrape job shape                            | `dns_sd` on `dora-api:8088`, no `static_configs`      | `tests/unit/test_dora_regression_alerts.py`                  |
+| AI absent alerts stay quiet, then fire when data stops | Both cases pass | `promtool test rules` with a scratch file; `tests/unit/test_quiet_install_config.py` |
 | Rules load                                  | `promtool check config` succeeds                      | run inside the Prometheus container                          |
 | Not covered                                 | Clean macOS `make up`; a crashed dora-api no longer raises ServiceDown | tracked on #670                                 |
