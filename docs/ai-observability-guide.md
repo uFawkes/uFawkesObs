@@ -112,13 +112,13 @@ All AI alerts carry `category: ai-capability` label for routing and dashboard fi
 | Alert | Severity | Threshold | For | DORA 2025 Band |
 |---|---|---|---|---|
 | `AILLMLatencyHigh` | warning | P99 > 10s | 5m | Low (needs improvement) |
-| `AILLMLatencyHighAbsent` | warning | metric absent | 5m | — |
+| `AILLMLatencyHighAbsent` | warning | metric absent, after arriving in the last day | 5m | — |
 | `AIReworkRateHigh` | warning | rework > 10% | 7d | Medium (watch threshold) |
 | `AIReworkRateHighAbsent` | warning | metric absent | 5m | — |
 | `AIReworkRateCritical` | critical | rework > 20% | 7d | Low (stop-features threshold) |
 | `AIReworkRateCriticalAbsent` | critical | metric absent | 5m | — |
 | `AITokenBudgetHigh` | warning | tokens > 100K/min | 5m | — |
-| `AITokenBudgetHighAbsent` | warning | metric absent | 5m | — |
+| `AITokenBudgetHighAbsent` | warning | metric absent, after arriving in the last day | 5m | — |
 
 The 7-day `for` duration on rework rate alerts reflects DORA's trend-based approach:
 a single bad day is noise; a sustained pattern requires action.
