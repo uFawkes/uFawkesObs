@@ -24,7 +24,7 @@ jobs:
   # Fastest feedback: pre-commit hooks, PR size, commit format, secret detection
   preflight:
     name: Pre-flight
-    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-preflight.yml@a16b0d5d1c92caec89decc179d5d1b6aa640539b # v3.1.1
+    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-preflight.yml@3b2e0daad878462d2eeacc762ab2eb9afeaded78 # v3.1.2
     with:
       # CI's hook stages run in the suite's CI image (ci-pipeline spec R4).
       ci-image: ghcr.io/paruff/ufawkes-ci@sha256:575c812d55ca8f9c4faa5afb77dbb721969f8e866448fe7641e835be79057ee0
@@ -35,7 +35,7 @@ jobs:
   lint:
     name: Static Analysis
     needs: [preflight]
-    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-lint.yml@70e8247171ffd05a967333a367e2fc56bed35e40 # 2026-12-11, fix for uFawkesPipe#347; move to v3.1.2 when tagged
+    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-lint.yml@3b2e0daad878462d2eeacc762ab2eb9afeaded78 # v3.1.2
     with:
       formatter: ruff
 
@@ -45,7 +45,7 @@ jobs:
   security:
     name: Security Scanning
     needs: [lint]
-    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-security-scanning.yml@a16b0d5d1c92caec89decc179d5d1b6aa640539b # v3.1.1
+    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-security-scanning.yml@3b2e0daad878462d2eeacc762ab2eb9afeaded78 # v3.1.2
     with:
       scan-type: all
       severity-threshold: MEDIUM
@@ -57,7 +57,7 @@ jobs:
   dependency-review:
     name: Dependency Review
     needs: [lint]
-    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-dependency-review.yml@a16b0d5d1c92caec89decc179d5d1b6aa640539b # v3.1.1
+    uses: uFawkes/uFawkesPipe/.github/workflows/reusable-dependency-review.yml@3b2e0daad878462d2eeacc762ab2eb9afeaded78 # v3.1.2
     with:
       fail-on-severity: high
       comment-summary-in-pr: "true"
