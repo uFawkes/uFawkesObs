@@ -11,14 +11,14 @@
 #   pip freeze | grep -viE '^pip==|^setuptools==|^wheel==' | sort > dora/ingestion/requirements-ingestion.lock.txt
 #   deactivate && rm -rf /tmp/relock
 #
-# Generated: 2026-09-23
+# Generated: 2026-12-28
 aiosqlite==0.22.1
 annotated-doc==0.0.5
 annotated-types==0.8.0
 anyio==4.15.1
 attrs==26.1.0
 click==8.5.0
-fastapi==0.141.1
+fastapi==0.168.3
 h11==0.16.0
 idna==3.20
 jsonschema-specifications==2025.9.1
@@ -30,4 +30,4 @@ rpds-py==2026.6.3
 starlette==1.7.0
 typing_extensions==4.16.0
 typing-inspection==0.4.4
-uvicorn==0.53.0
+uvicorn==0.58.0
