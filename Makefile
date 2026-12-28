@@ -94,6 +94,9 @@ validate-configs:
 	docker run --rm -v $(PWD)/config/prometheus:/etc/prometheus \
 		--entrypoint sh $(call compose_image,prometheus) \
 		-c 'promtool check rules /etc/prometheus/alerts.yml /etc/prometheus/rules/*.yml'
+	docker run --rm -v $(PWD)/config/prometheus/rules:/rules:ro -v $(PWD)/tests/prometheus:/tests:ro \
+		--entrypoint sh $(call compose_image,prometheus) \
+		-c 'promtool test rules /tests/*_test.yml'
 	docker run --rm -v $(PWD)/config/otel/collector.yaml:/etc/otel/config.yaml \
 		$(call compose_image,otel-collector) \
 		validate --config=/etc/otel/config.yaml

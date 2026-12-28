@@ -1,0 +1,69 @@
+# promtool test for UFawkesObsTempoStorageHigh, run by `make validate-configs`.
+# The mount points come from a Linux host and from Docker Desktop on a Mac (2026-12-28),
+# where the containers' "/" doesn't exist and the Mac's own disk is /host_mnt/Users.
+rule_files:
+  - /rules/ufawkesobs-self-monitoring.yml
+evaluation_interval: 1m
+
+tests:
+  - name: Mac with free space stays quiet, although it has no "/"
+    interval: 1m
+    input_series:
+      - series: 'node_filesystem_size_bytes{job="node-exporter",instance="n",mountpoint="/host_mnt/Users",fstype="fakeowner"}'
+        values: "100x20"
+      - series: 'node_filesystem_avail_bytes{job="node-exporter",instance="n",mountpoint="/host_mnt/Users",fstype="fakeowner"}'
+        values: "60x20"
+      - series: 'node_filesystem_size_bytes{job="node-exporter",instance="n",mountpoint="/var/lib",fstype="ext4"}'
+        values: "100x20"
+      - series: 'node_filesystem_avail_bytes{job="node-exporter",instance="n",mountpoint="/var/lib",fstype="ext4"}'
+        values: "5x20"
+    alert_rule_test: &quiet
+      - eval_time: 15m
+        alertname: UFawkesObsTempoStorageHigh
+        exp_alerts: []
+
+  - name: Mac with a full disk fires
+    interval: 1m
+    input_series:
+      - series: 'node_filesystem_size_bytes{job="node-exporter",instance="n",mountpoint="/host_mnt/Users",fstype="fakeowner"}'
+        values: "100x20"
+      - series: 'node_filesystem_avail_bytes{job="node-exporter",instance="n",mountpoint="/host_mnt/Users",fstype="fakeowner"}'
+        values: "10x20"
+    alert_rule_test: &fires
+      - eval_time: 15m
+        alertname: UFawkesObsTempoStorageHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              category: storage
+              alert_domain: ufawkesobs-health
+              instance: n
+            exp_annotations:
+              summary: "Tempo storage host filesystem usage is above 80%"
+              description: "The filesystem hosting ./data/tempo is above 80% usage according to node-exporter filesystem metrics."
+              runbook_url: "https://github.com/paruff/uFawkesObs/blob/main/docs/runbooks/ufawkesobs-health.md#ufawkesobstempostoragehigh"
+
+  - name: Linux with a full "/" fires
+    interval: 1m
+    input_series:
+      - series: 'node_filesystem_size_bytes{job="node-exporter",instance="n",mountpoint="/",fstype="ext4"}'
+        values: "100x20"
+      - series: 'node_filesystem_avail_bytes{job="node-exporter",instance="n",mountpoint="/",fstype="ext4"}'
+        values: "10x20"
+    alert_rule_test: *fires
+
+  - name: Linux with free space stays quiet
+    interval: 1m
+    input_series:
+      - series: 'node_filesystem_size_bytes{job="node-exporter",instance="n",mountpoint="/",fstype="ext4"}'
+        values: "100x20"
+      - series: 'node_filesystem_avail_bytes{job="node-exporter",instance="n",mountpoint="/",fstype="ext4"}'
+        values: "60x20"
+    alert_rule_test: *quiet
+
+  - name: No disk to read is not a full disk
+    interval: 1m
+    input_series:
+      - series: 'up{job="node-exporter",instance="n",plane="obstackd"}'
+        values: "1x20"
+    alert_rule_test: *quiet

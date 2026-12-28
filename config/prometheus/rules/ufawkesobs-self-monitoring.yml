@@ -253,20 +253,19 @@ groups:
           description: "Loki stream creation rate dropped below 50% of the previous baseline, indicating potential ingestion backpressure."
           runbook_url: "https://github.com/paruff/uFawkesObs/blob/main/docs/runbooks/ufawkesobs-health.md#ufawkesobslokiingestiondropped"
 
+      # "/" on Linux; on a Mac, Docker Desktop has no "/" and shows the Mac's disk as
+      # /host_mnt/Users. No absent() branch: a disk we can't read isn't a full one, and
+      # UFawkesObsServiceDown already covers node-exporter being down.
       - alert: UFawkesObsTempoStorageHigh
         expr: |
-          (
+          max by (instance) (
+            1 -
             (
-              1 -
-              (
-                node_filesystem_avail_bytes{job="node-exporter", mountpoint="/", fstype!~"tmpfs|overlay|squashfs|ramfs"}
-                /
-                node_filesystem_size_bytes{job="node-exporter", mountpoint="/", fstype!~"tmpfs|overlay|squashfs|ramfs"}
-              )
-            ) > 0.8
-          ) or on() (
-            absent(node_filesystem_avail_bytes{job="node-exporter", mountpoint="/", fstype!~"tmpfs|overlay|squashfs|ramfs"}) * 0
-          )
+              node_filesystem_avail_bytes{job="node-exporter", mountpoint=~"/|/host_mnt/Users", fstype!~"tmpfs|overlay|squashfs|ramfs"}
+              /
+              node_filesystem_size_bytes{job="node-exporter", mountpoint=~"/|/host_mnt/Users", fstype!~"tmpfs|overlay|squashfs|ramfs"}
+            )
+          ) > 0.8
         for: 10m
         labels:
           severity: warning

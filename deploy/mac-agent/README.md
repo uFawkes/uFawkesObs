@@ -15,6 +15,13 @@ cp io.ufawkes.obs-agent.plist ~/Library/LaunchAgents/
 launchctl load ~/Library/LaunchAgents/io.ufawkes.obs-agent.plist
 ```
 
+This agent and the full stack can't run on the same Mac at once: both use ports 4317, 4318 and
+8888. Before `make up` on that Mac, stop the agent, and load it again after `make down`:
+
+```sh
+launchctl unload ~/Library/LaunchAgents/io.ufawkes.obs-agent.plist
+```
+
 Verify: Grafana -> Dashboards -> "Host Metrics (OTLP agents)" (separate PR), or in Prometheus
 `count by (host_name) ({__name__=~"app_metrics_system_.*"})`.
 
