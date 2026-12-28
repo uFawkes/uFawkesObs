@@ -301,7 +301,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(tempo_compactor_compaction_objects_total)",
+          "expr": "sum(tempodb_compaction_outstanding_blocks)",
           "refId": "A"
         }
       ],
@@ -326,7 +326,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Query frontend duration percentiles",
+      "description": "Query duration percentiles. Empty until someone queries traces.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -406,7 +406,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.99, sum(rate(tempo_query_frontend_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(tempo_request_duration_seconds_bucket{route=~\"api_.*\"}[5m])) by (le))",
           "legendFormat": "p99",
           "refId": "A"
         },
@@ -415,7 +415,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum(rate(tempo_query_frontend_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.95, sum(rate(tempo_request_duration_seconds_bucket{route=~\"api_.*\"}[5m])) by (le))",
           "legendFormat": "p95",
           "refId": "B"
         },
@@ -424,7 +424,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.50, sum(rate(tempo_query_frontend_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(tempo_request_duration_seconds_bucket{route=~\"api_.*\"}[5m])) by (le))",
           "legendFormat": "p50",
           "refId": "C"
         }
@@ -437,7 +437,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Trace search duration",
+      "description": "Trace search duration. Empty until someone searches traces.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -517,7 +517,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.99, sum(rate(tempo_query_frontend_search_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(tempo_request_duration_seconds_bucket{route=~\"api_(v2_)?search.*\"}[5m])) by (le))",
           "legendFormat": "p99",
           "refId": "A"
         },
@@ -526,7 +526,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.50, sum(rate(tempo_query_frontend_search_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(tempo_request_duration_seconds_bucket{route=~\"api_(v2_)?search.*\"}[5m])) by (le))",
           "legendFormat": "p50",
           "refId": "B"
         }
@@ -725,8 +725,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(tempo_distributor_push_requests_total[5m])) by (pod)",
-          "legendFormat": "{{pod}}",
+          "expr": "sum(rate(tempo_distributor_push_duration_seconds_count[5m]))",
+          "legendFormat": "pushes",
           "refId": "A"
         }
       ],
@@ -831,8 +831,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(tempo_ingester_flush_total[5m])) by (pod)",
-          "legendFormat": "{{pod}}",
+          "expr": "sum(rate(tempo_ingester_blocks_flushed_total[5m]))",
+          "legendFormat": "blocks flushed",
           "refId": "A"
         }
       ],
@@ -844,7 +844,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Blocks currently in ingester memory",
+      "description": "Blocks waiting to be flushed to storage",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -924,12 +924,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(tempo_ingester_blocks_per_tenant) by (pod)",
-          "legendFormat": "{{pod}}",
+          "expr": "sum(tempo_ingester_flush_queue_length)",
+          "legendFormat": "queued",
           "refId": "A"
         }
       ],
-      "title": "Ingester Blocks",
+      "title": "Ingester Flush Queue",
       "type": "timeseries"
     }
   ],
