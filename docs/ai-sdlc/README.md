@@ -55,6 +55,7 @@ then open its intent, spec or plan.
 | `fill-default-panels` | Default panels show data on a clean install (#762) | - | - | [plan](fill-default-panels/plan.md) |
 | `host-metrics-dashboard` | Host-metrics dashboard for OTLP agents | - | - | [plan](host-metrics-dashboard/plan.md) |
 | `otel-collector-0.162` | Bump otel-collector-contrib to 0.162.0 | - | - | [plan](otel-collector-0.162/plan.md) |
+| `clean-install` | Prove the README's clean install: containers, every default panel, no alerts (AC-OBS-01) | - | - | [plan](clean-install/plan.md) |
 | `ci-host-metrics-exclusion` | Unbreak Acceptance Full on main | - | - | [plan](ci-host-metrics-exclusion/plan.md) |
 
 ### Process and tooling

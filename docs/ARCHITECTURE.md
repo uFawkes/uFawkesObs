@@ -18,8 +18,8 @@ All services run in the `observability-lab` Docker Compose project on the `obser
 | `tempo`               | `grafana/tempo`                           | 2.10.11 | 3200 (HTTP), 9095 (gRPC), 9411 (Zipkin), 14250 (Jaeger gRPC), 14268 (Jaeger HTTP) | Stores and queries distributed traces                                             |
 | `loki`                | `grafana/loki`                            | 3.6.17  | 3100 (HTTP), 9096 (gRPC)                                                          | Stores and queries logs                                                           |
 | `alloy`               | `grafana/alloy`                           | v1.22.1 | 12345 (HTTP/metrics)                                                              | Scrapes Docker container logs, forwards to Loki                                   |
-| `grafana`             | `grafana/grafana`                         | 12.4.13  | 3000                                                                              | Visualization UI; datasources: Prometheus, Tempo, Loki, Alertmanager              |
-| `node-exporter`       | `prom/node-exporter`                      | v1.8.1  | 9100                                                                              | Exposes host-level hardware and OS metrics for Prometheus                         |
+| `grafana`             | `grafana/grafana`                         | 12.4.14 | 3000                                                                              | Visualization UI; datasources: Prometheus, Tempo, Loki, Alertmanager              |
+| `node-exporter`       | `prom/node-exporter`                      | v1.12.1 | 9100                                                                              | Exposes host-level hardware and OS metrics for Prometheus                         |
 | `telemetry-generator` | custom build (`apps/telemetry-generator`) | —       | 5001 (external) / 5000 (internal)                                                 | Demo app that emits OTLP telemetry (profile: `apps`)                              |
 
 ---

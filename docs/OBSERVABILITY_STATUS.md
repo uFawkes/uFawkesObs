@@ -16,9 +16,9 @@
 ✅ **Prometheus** (v3.13.7) - Metrics database
 ✅ **Loki** (v3.6.17) - Log storage
 ✅ **Tempo** (v2.10.11) - Trace storage
-✅ **Grafana** (v10.4.5) - Visualization
+✅ **Grafana** (v12.4.14) - Visualization
 ✅ **OTel Collector** (v0.162.0) - Telemetry ingestion
-✅ **Alertmanager** (v0.27.0) - Alert routing
+✅ **Alertmanager** (v0.34.1) - Alert routing
 ✅ **Alloy** (v1.22.1) - Log shipper (Docker container logs → Loki)
 
 ---

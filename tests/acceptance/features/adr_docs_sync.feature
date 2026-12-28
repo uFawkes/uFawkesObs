@@ -52,7 +52,7 @@ Feature: ADR and Docs Sync (M1.5)
 
   Scenario: obs-stack SKILL.md references correct Grafana version
     When I check the content of ".agents/skills/obs-stack/SKILL.md"
-    Then it should contain "12.3.7"
+    Then it should contain "12.4.14"
 
   # --- ADR index ---
 
