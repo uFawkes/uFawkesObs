@@ -61,8 +61,8 @@
     },
     {
       "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
+        "type": "loki",
+        "uid": "loki"
       },
       "description": "Log lines per second by level",
       "fieldConfig": {
@@ -194,11 +194,11 @@
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
+            "type": "loki",
+            "uid": "loki"
           },
-          "expr": "sum by (level) (rate(log_messages_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
-          "legendFormat": "{{level}}",
+          "expr": "sum by (detected_level) (rate({compose_service=~\".+\",compose_service=~\"$service\"}[5m]))",
+          "legendFormat": "{{detected_level}}",
           "refId": "A"
         }
       ],
@@ -207,8 +207,8 @@
     },
     {
       "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
+        "type": "loki",
+        "uid": "loki"
       },
       "description": "Total log volume rate",
       "fieldConfig": {
@@ -263,10 +263,10 @@
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
+            "type": "loki",
+            "uid": "loki"
           },
-          "expr": "sum(rate(log_messages_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum(rate({compose_service=~\".+\",compose_service=~\"$service\"}[5m]))",
           "refId": "A"
         }
       ],
@@ -275,8 +275,8 @@
     },
     {
       "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
+        "type": "loki",
+        "uid": "loki"
       },
       "description": "Error and warning log rate",
       "fieldConfig": {
@@ -331,10 +331,10 @@
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
+            "type": "loki",
+            "uid": "loki"
           },
-          "expr": "sum(rate(log_messages_total{job=~\"$service\",instance=~\"$instance\",level=~\"error|warn|fatal|critical\"}[5m]))",
+          "expr": "sum(rate({compose_service=~\".+\",compose_service=~\"$service\"} | detected_level=~\"error|warn|fatal|critical\" [5m])) or vector(0)",
           "refId": "A"
         }
       ],
@@ -343,10 +343,10 @@
     },
     {
       "datasource": {
-        "type": "prometheus",
-        "uid": "${datasource}"
+        "type": "loki",
+        "uid": "loki"
       },
-      "description": "Log volume distribution by instance",
+      "description": "Log lines per second by service",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -423,15 +423,15 @@
       "targets": [
         {
           "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
+            "type": "loki",
+            "uid": "loki"
           },
-          "expr": "sum by (instance) (rate(log_messages_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
-          "legendFormat": "{{instance}}",
+          "expr": "sum by (compose_service) (rate({compose_service=~\".+\",compose_service=~\"$service\"}[5m]))",
+          "legendFormat": "{{compose_service}}",
           "refId": "A"
         }
       ],
-      "title": "Log Volume by Instance",
+      "title": "Log Volume by Service",
       "type": "timeseries"
     },
     {
@@ -539,7 +539,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (span_kind) (rate(traces_spanmetrics_calls_total{service_name=~\"$service\"}[5m]))",
+          "expr": "sum by (span_kind) (rate(traces_spanmetrics_calls_total{service=~\"$service\"}[5m]))",
           "legendFormat": "{{span_kind}}",
           "refId": "A"
         }
@@ -608,7 +608,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(traces_spanmetrics_calls_total{service_name=~\"$service\"}[5m]))",
+          "expr": "sum(rate(traces_spanmetrics_calls_total{service=~\"$service\"}[5m]))",
           "refId": "A"
         }
       ],
@@ -676,7 +676,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(traces_spanmetrics_calls_total{service_name=~\"$service\"}[5m])) / sum(rate(http_requests_total{job=~\"$service\"}[5m]))",
+          "expr": "sum(rate(traces_spanmetrics_calls_total{service=~\"$service\"}[5m])) / sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\"}[5m]))",
           "refId": "A"
         }
       ],
@@ -767,7 +767,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (rate(traces_spanmetrics_latency_bucket{service_name=~\"$service\"}[5m]))",
+          "expr": "sum by (le) (rate(traces_spanmetrics_latency_bucket{service=~\"$service\"}[5m]))",
           "legendFormat": "le {{le}}",
           "refId": "A"
         }
@@ -890,7 +890,7 @@
             "uid": "${datasource}"
           },
           "exemplar": true,
-          "expr": "histogram_quantile(0.50, sum by (le, instance) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.50, sum by (le, instance) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "legendFormat": "p50 - {{instance}}",
           "refId": "A"
         },
@@ -900,7 +900,7 @@
             "uid": "${datasource}"
           },
           "exemplar": true,
-          "expr": "histogram_quantile(0.95, sum by (le, instance) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le, instance) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "legendFormat": "p95 - {{instance}}",
           "refId": "B"
         },
@@ -910,7 +910,7 @@
             "uid": "${datasource}"
           },
           "exemplar": true,
-          "expr": "histogram_quantile(0.99, sum by (le, instance) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.99, sum by (le, instance) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "legendFormat": "p99 - {{instance}}",
           "refId": "C"
         }

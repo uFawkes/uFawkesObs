@@ -109,7 +109,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Loki storage bytes ingested",
+      "description": "Log bytes received since Loki started",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -165,11 +165,11 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(loki_ingester_bytes_stored)",
+          "expr": "sum(loki_distributor_bytes_received_total)",
           "refId": "A"
         }
       ],
-      "title": "Loki Storage Size",
+      "title": "Loki Data Received",
       "type": "stat"
     },
     {

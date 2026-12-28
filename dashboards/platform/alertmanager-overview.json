@@ -285,7 +285,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(alertmanager_alert_groups)",
+          "expr": "sum(alertmanager_dispatcher_aggregation_groups)",
           "refId": "A"
         }
       ],

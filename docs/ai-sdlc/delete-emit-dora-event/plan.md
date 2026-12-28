@@ -10,6 +10,9 @@
 3. Remove the test from the `SUITES` list in `scripts/run-unit-tests.sh` and the
    `emit-dora-event` term from the `unit-tests` hook filter in
    `.pre-commit-config.yaml`.
+4. Delete `scripts/testdata/ufawkesobs-deployment-event.schema.json`, the copy of
+   `dora/events/deployment-event.schema.json` that only that test read. It had
+   already fallen behind the original (AC-SUITE-04).
 
 No behaviour, config, compose or dashboard changes.
 

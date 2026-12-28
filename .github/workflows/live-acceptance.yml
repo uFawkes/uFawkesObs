@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Live Acceptance
+
+# Installs the stack on a clean runner with the README's Quick Start steps,
+# lets it settle, then checks what a newcomer would see (AC-OBS-01).
+# docs/ai-sdlc/clean-install/plan.md
+
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      soak_minutes:
+        description: Minutes to wait before checking
+        default: "30"
+  pull_request:
+    paths:
+      - .github/workflows/live-acceptance.yml
+      - scripts/clean-install-check.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-acceptance-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  live-acceptance:
+    name: Clean install (README steps)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: job-start
+        run: |
+          echo "job-start:$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "sha:${{ github.sha }}"
+          echo "workflow:${{ github.workflow }}"
+          echo "job:${{ github.job }}"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A throwaway password for a stack that is gone when the job ends.
+      - name: README, create .env
+        run: |
+          cp .env.example .env
+          sed -i "s/^GRAFANA_ADMIN_PASSWORD=.*/GRAFANA_ADMIN_PASSWORD=ci-$(openssl rand -hex 12)/" .env
+
+      - name: README, make init
+        run: make init
+
+      - name: README, Linux folder owners
+        run: |
+          sudo chown -R 472 data/grafana
+          sudo chown -R 65534 data/prometheus data/alertmanager
+          sudo chown -R 10001 data/loki data/tempo
+
+      - name: README, make up
+        run: make up
+
+      - name: README, wait until healthy
+        run: ./scripts/wait-healthy.sh
+
+      - name: Check containers, panels and alerts
+        env:
+          SOAK_MINUTES: ${{ inputs.soak_minutes || '30' }}
+        run: python3 scripts/clean-install-check.py --soak-minutes "$SOAK_MINUTES"
+
+      - name: Container state on failure
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail=50
+
+      - name: Tear down
+        if: always()
+        run: docker compose --profile '*' down -v
+
+      - name: job-finish
+        if: always()
+        run: echo "job-finish:$(date -u +%Y-%m-%dT%H:%M:%SZ)"

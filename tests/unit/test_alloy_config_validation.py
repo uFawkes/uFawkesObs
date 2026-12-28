@@ -190,7 +190,7 @@ class TestAlloyConfigDocumentation:
 
         assert "## Overview" in content, "Doc should have Overview section"
         assert "Grafana Alloy" in content, "Doc should mention Grafana Alloy"
-        assert "1.12.2" in content, "Doc should mention version"
+        assert "1.22.1" in content, "Doc should mention version"
 
         print("✅ Alloy documentation has overview section")
 

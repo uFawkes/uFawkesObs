@@ -16,22 +16,22 @@ Feature: Core Observability Substrate (M1)
     Then service "otel-collector" should have image "otel/opentelemetry-collector-contrib:0.162.0"
 
   Scenario: Prometheus uses the correct image
-    Then service "prometheus" should have image "prom/prometheus:v3.5.4"
+    Then service "prometheus" should have image "prom/prometheus:v3.13.7"
 
   Scenario: Alertmanager uses the correct image
     Then service "alertmanager" should have image "prom/alertmanager:v0.34.1"
 
   Scenario: Grafana uses the correct image
-    Then service "grafana" should have image "grafana/grafana:12.4.13"
+    Then service "grafana" should have image "grafana/grafana:12.4.14"
 
   Scenario: Loki uses the correct image
     Then service "loki" should have image "grafana/loki:3.6.17"
 
   Scenario: Tempo uses the correct image
-    Then service "tempo" should have image "grafana/tempo:2.10.5"
+    Then service "tempo" should have image "grafana/tempo:2.10.11"
 
   Scenario: Alloy uses the correct image
-    Then service "alloy" should have image "grafana/alloy:v1.14.2"
+    Then service "alloy" should have image "grafana/alloy:v1.22.1"
 
   Scenario: Node Exporter uses the correct image
     Then service "node-exporter" should have image "prom/node-exporter:v1.12.1"

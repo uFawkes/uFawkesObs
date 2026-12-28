@@ -10,7 +10,7 @@
 
 ### Logs (Loki)
 
-- **Status:** ✅ ACTIVE (via Grafana Alloy v1.12.2)
+- **Status:** ✅ ACTIVE (via Grafana Alloy v1.22.1)
 - **Data:** All container logs from uFawkesObs core stack
 - **View:** http://localhost:3000 → Explore → Loki
 
@@ -86,7 +86,7 @@ Available filters:
 
 ## Log Collection via Alloy
 
-**Log shipper:** Grafana Alloy (v1.12.2) replaced Promtail as the container log collector.
+**Log shipper:** Grafana Alloy (v1.22.1) replaced Promtail as the container log collector.
 Alloy uses the River configuration language and natively discovers Docker containers.
 
 **Config:** `config/alloy/config.river`

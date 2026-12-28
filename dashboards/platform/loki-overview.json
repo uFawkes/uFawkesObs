@@ -233,7 +233,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(loki_ingester_streams)",
+          "expr": "sum(loki_ingester_memory_streams)",
           "refId": "A"
         }
       ],
@@ -245,7 +245,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Compactor backlog items",
+      "description": "Delete requests the compactor has not finished",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -301,11 +301,11 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(loki_compactor_pending_compaction_blocks)",
+          "expr": "sum(loki_compactor_pending_delete_requests_count)",
           "refId": "A"
         }
       ],
-      "title": "Compactor Backlog",
+      "title": "Pending Deletes",
       "type": "stat"
     },
     {
@@ -326,7 +326,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Query latency percentiles",
+      "description": "Query latency percentiles. Empty until someone queries logs.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -406,7 +406,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.99, sum(rate(loki_query_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.99, sum(rate(loki_request_duration_seconds_bucket{route=~\"loki_api_v1_query.*\"}[5m])) by (le))",
           "legendFormat": "p99",
           "refId": "A"
         },
@@ -415,7 +415,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum(rate(loki_query_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.95, sum(rate(loki_request_duration_seconds_bucket{route=~\"loki_api_v1_query.*\"}[5m])) by (le))",
           "legendFormat": "p95",
           "refId": "B"
         },
@@ -424,7 +424,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.50, sum(rate(loki_query_duration_seconds_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.50, sum(rate(loki_request_duration_seconds_bucket{route=~\"loki_api_v1_query.*\"}[5m])) by (le))",
           "legendFormat": "p50",
           "refId": "C"
         }
@@ -623,8 +623,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(loki_ingester_chunks_flushed_total[5m])) by (reason)",
-          "legendFormat": "{{reason}}",
+          "expr": "sum(rate(loki_ingester_chunks_flush_requests_total[5m]))",
+          "legendFormat": "flush requests",
           "refId": "A"
         }
       ],
@@ -822,8 +822,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "loki_ingester_streams",
-          "legendFormat": "{{pod}} streams",
+          "expr": "sum(loki_ingester_memory_streams) by (tenant)",
+          "legendFormat": "{{tenant}}",
           "refId": "A"
         }
       ],
@@ -835,7 +835,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Index size metrics",
+      "description": "Log chunks held in memory before they are flushed",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -883,7 +883,7 @@
               }
             ]
           },
-          "unit": "bytes"
+          "unit": "short"
         },
         "overrides": []
       },
@@ -915,12 +915,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(loki_index_entries)",
-          "legendFormat": "Index entries",
+          "expr": "sum(loki_ingester_memory_chunks)",
+          "legendFormat": "chunks",
           "refId": "A"
         }
       ],
-      "title": "Index Size",
+      "title": "Chunks in Memory",
       "type": "timeseries"
     }
   ],

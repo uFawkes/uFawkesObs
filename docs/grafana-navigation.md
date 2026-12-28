@@ -75,7 +75,7 @@ This shows:
 
 ### Log Collection via Alloy
 
-Container logs are collected by **Grafana Alloy** (v1.12.2), which automatically discovers
+Container logs are collected by **Grafana Alloy** (v1.22.1), which automatically discovers
 all running Docker containers and ships their logs to Loki.
 
 ### What Logs You Have

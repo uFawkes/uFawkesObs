@@ -545,7 +545,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Dropped data across all components",
+      "description": "Data the collector or Prometheus refused",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -626,7 +626,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_processor_dropped_spans[5m]))",
+          "expr": "sum(rate(otelcol_receiver_refused_spans[5m]))",
           "legendFormat": "Dropped Spans",
           "refId": "A"
         },
@@ -635,7 +635,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_processor_dropped_metric_points[5m]))",
+          "expr": "sum(rate(otelcol_receiver_refused_metric_points[5m]))",
           "legendFormat": "Dropped Metrics",
           "refId": "B"
         },
@@ -644,7 +644,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(otelcol_processor_dropped_log_records[5m]))",
+          "expr": "sum(rate(otelcol_receiver_refused_log_records[5m]))",
           "legendFormat": "Dropped Logs",
           "refId": "C"
         },
@@ -653,12 +653,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(prometheus_tsdb_head_samples_failed_total[5m]))",
+          "expr": "sum(rate(prometheus_tsdb_out_of_order_samples_total[5m]))",
           "legendFormat": "Failed Prometheus Samples",
           "refId": "D"
         }
       ],
-      "title": "Dropped Data by Type",
+      "title": "Refused Data by Type",
       "type": "timeseries"
     },
     {
@@ -666,7 +666,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Drop rate percentage across components",
+      "description": "Share of data the collector refused",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -757,7 +757,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "100 * sum(rate(otelcol_processor_dropped_spans[5m])) / (sum(rate(otelcol_receiver_accepted_spans[5m])) + 1)",
+          "expr": "100 * sum(rate(otelcol_receiver_refused_spans[5m])) / (sum(rate(otelcol_receiver_accepted_spans[5m])) + 1)",
           "legendFormat": "Spans Drop %",
           "refId": "A"
         },
@@ -766,7 +766,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "100 * sum(rate(otelcol_processor_dropped_metric_points[5m])) / (sum(rate(otelcol_receiver_accepted_metric_points[5m])) + 1)",
+          "expr": "100 * sum(rate(otelcol_receiver_refused_metric_points[5m])) / (sum(rate(otelcol_receiver_accepted_metric_points[5m])) + 1)",
           "legendFormat": "Metrics Drop %",
           "refId": "B"
         },
@@ -775,12 +775,12 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "100 * sum(rate(otelcol_processor_dropped_log_records[5m])) / (sum(rate(otelcol_receiver_accepted_log_records[5m])) + 1)",
+          "expr": "100 * sum(rate(otelcol_receiver_refused_log_records[5m])) / (sum(rate(otelcol_receiver_accepted_log_records[5m])) + 1)",
           "legendFormat": "Logs Drop %",
           "refId": "C"
         }
       ],
-      "title": "Drop Rate Percentage",
+      "title": "Refused Percentage",
       "type": "timeseries"
     },
     {
@@ -1013,7 +1013,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "100 * otelcol_exporter_queue_size / (otelcol_exporter_queue_capacity + 1)",
+          "expr": "100 * otelcol_exporter_queue_size / ignoring(otel_component) (otelcol_exporter_queue_capacity + 1)",
           "legendFormat": "{{exporter}} queue",
           "refId": "A"
         }

@@ -337,7 +337,7 @@
               }
             ]
           },
-          "unit": "reqps"
+          "unit": "cps"
         }
       },
       "gridPos": {
@@ -360,12 +360,22 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(otelcol_http_server_duration_count[5m])) by (http_status_code)",
-          "legendFormat": "{{http_status_code}}",
+          "expr": "sum(rate(otelcol_receiver_accepted_spans[5m]))",
+          "legendFormat": "spans",
           "refId": "A"
+        },
+        {
+          "expr": "sum(rate(otelcol_receiver_accepted_metric_points[5m]))",
+          "legendFormat": "metric points",
+          "refId": "B"
+        },
+        {
+          "expr": "sum(rate(otelcol_receiver_accepted_log_records[5m]))",
+          "legendFormat": "log records",
+          "refId": "C"
         }
       ],
-      "title": "HTTP Requests/sec by status",
+      "title": "OTLP Items/sec by signal",
       "type": "timeseries"
     },
     {
@@ -417,12 +427,12 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum(rate(otelcol_http_server_duration_bucket[5m])) by (le))",
+          "expr": "histogram_quantile(0.95, sum(rate(otelcol_processor_internal_duration_bucket[5m])) by (le))",
           "legendFormat": "p95 duration",
           "refId": "A"
         }
       ],
-      "title": "HTTP Duration p95",
+      "title": "Collector Processing Time p95",
       "type": "timeseries"
     },
     {
