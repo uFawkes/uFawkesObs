@@ -120,7 +120,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "refId": "A"
         }
       ],
@@ -211,7 +211,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (instance) (rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum by (instance) (rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "legendFormat": "{{instance}}",
           "refId": "A"
         }
@@ -272,7 +272,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[$__range]))",
+          "expr": "sum(increase(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[$__range]))",
           "refId": "A"
         }
       ],
@@ -353,7 +353,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "refId": "A"
         }
       ],
@@ -421,7 +421,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "refId": "A"
         }
       ],
@@ -489,7 +489,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "refId": "A"
         }
       ],
@@ -587,7 +587,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "legendFormat": "p50",
           "refId": "A"
         },
@@ -596,7 +596,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "legendFormat": "p95",
           "refId": "B"
         },
@@ -605,7 +605,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))) / 1000",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -631,7 +631,7 @@
               "type": "linear"
             }
           },
-          "unit": "s"
+          "unit": "ms"
         },
         "overrides": []
       },
@@ -684,7 +684,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (le) (rate(http_request_duration_seconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum by (le) (rate(app_metrics_http_server_duration_milliseconds_bucket{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "format": "heatmap",
           "legendFormat": "{{le}}",
           "refId": "A"
@@ -777,8 +777,8 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "topk(10, sum by (handler) (rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m])))",
-          "legendFormat": "{{handler}}",
+          "expr": "topk(10, sum by (http_target) (rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m])))",
+          "legendFormat": "{{http_target}}",
           "refId": "A"
         }
       ],
@@ -859,7 +859,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\",http_status_code=~\"5..\"}[5m])) / sum(rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "refId": "A"
         }
       ],
@@ -957,7 +957,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum by (instance) (rate(http_requests_total{job=~\"$service\",instance=~\"$instance\",status=~\"5..\"}[5m])) / sum by (instance) (rate(http_requests_total{job=~\"$service\",instance=~\"$instance\"}[5m]))",
+          "expr": "sum by (instance) (rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\",http_status_code=~\"5..\"}[5m])) / sum by (instance) (rate(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\"}[5m]))",
           "legendFormat": "{{instance}}",
           "refId": "A"
         }
@@ -1026,7 +1026,7 @@
             "type": "prometheus",
             "uid": "${datasource}"
           },
-          "expr": "sum(increase(http_requests_total{job=~\"$service\",instance=~\"$instance\",status=~\"5..\"}[$__range]))",
+          "expr": "sum(increase(app_metrics_http_server_duration_milliseconds_count{job=~\"$service\",instance=~\"$instance\",http_status_code=~\"5..\"}[$__range]))",
           "refId": "A"
         }
       ],

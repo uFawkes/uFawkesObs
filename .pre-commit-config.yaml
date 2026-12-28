@@ -247,8 +247,8 @@ repos:
   # Shared shift-left hooks from uFawkesPipe (keep last: the stamps record that
   # every hook above ran). Tools that aren't hooks run through scripts/shift-left.sh.
   # ============================================================================
-  - repo: https://github.com/paruff/uFawkesPipe
-    rev: v3.1.1
+  - repo: https://github.com/uFawkes/uFawkesPipe
+    rev: v3.1.2
     hooks:
       - id: shift-left-parity
       - id: semgrep

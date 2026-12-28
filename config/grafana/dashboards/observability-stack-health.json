@@ -313,7 +313,7 @@
       "pluginVersion": "10.4.2",
       "targets": [
         {
-          "expr": "alertmanager_alerts{alertstate=\"active\"}",
+          "expr": "alertmanager_alerts{state=\"active\"}",
           "refId": "A"
         }
       ],
@@ -422,7 +422,7 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
-      "description": "HTTP requests to OTel Collector",
+      "description": "Telemetry received by the OTel Collector",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -467,7 +467,8 @@
                 "value": null
               }
             ]
-          }
+          },
+          "unit": "cps"
         },
         "overrides": []
       },
@@ -493,12 +494,22 @@
       "pluginVersion": "10.4.2",
       "targets": [
         {
-          "expr": "rate(otelcol_http_server_duration_count[1m])",
-          "legendFormat": "{{http_method}} {{http_status_code}}",
+          "expr": "sum(rate(otelcol_receiver_accepted_spans[5m]))",
+          "legendFormat": "spans",
           "refId": "A"
+        },
+        {
+          "expr": "sum(rate(otelcol_receiver_accepted_metric_points[5m]))",
+          "legendFormat": "metric points",
+          "refId": "B"
+        },
+        {
+          "expr": "sum(rate(otelcol_receiver_accepted_log_records[5m]))",
+          "legendFormat": "log records",
+          "refId": "C"
         }
       ],
-      "title": "Collector HTTP Requests/sec",
+      "title": "OTLP Items/sec by signal",
       "type": "timeseries"
     },
     {

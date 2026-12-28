@@ -1,0 +1,28 @@
+# Findings a person or agent reviewed: none is a real credential.
+
+# The public jwt.io example token, a fixture in the secret validator's self-test.
+ee3c187fff525fe93445cfdfa0a989ea3193dc82:scripts/test-check-secret-detection.sh:generic-api-key:101
+
+# Hashes in a detect-secrets baseline, not secrets.
+ea08f97ea276d9945df3def6a450b02091cfbaed:.secrets.baseline:generic-api-key:119
+ea08f97ea276d9945df3def6a450b02091cfbaed:.secrets.baseline:generic-api-key:128
+ea08f97ea276d9945df3def6a450b02091cfbaed:.secrets.baseline:generic-api-key:137
+ea08f97ea276d9945df3def6a450b02091cfbaed:.secrets.baseline:generic-api-key:146
+ea08f97ea276d9945df3def6a450b02091cfbaed:.secrets.baseline:generic-api-key:164
+ea08f97ea276d9945df3def6a450b02091cfbaed:.secrets.baseline:generic-api-key:173
+
+# Grafana's default local login, in tests and docs.
+002941088e45269db800a742899bea696ef0bc83:tests/acceptance/observability-pipeline/test-alertmanager.sh:curl-auth-user:183
+24843258a866b6fc559f63289d8daae05893610b:tests/e2e/test_telemetry_flow.py:curl-auth-user:265
+24843258a866b6fc559f63289d8daae05893610b:tests/e2e/test_telemetry_flow.py:curl-auth-user:391
+432e3d80bc3b3b343f13a267fe5bddd08b7039ef:tests/acceptance/observability-pipeline/test-otel-pipeline.sh:curl-auth-user:188
+432e3d80bc3b3b343f13a267fe5bddd08b7039ef:tests/acceptance/observability-pipeline/test-otel-pipeline.sh:curl-auth-user:252
+c5e82f0c3ebfa156a10e642bf8520bd62824b6ba:dashboards/README.md:curl-auth-user:384
+c5e82f0c3ebfa156a10e642bf8520bd62824b6ba:dashboards/README.md:curl-auth-user:386
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:ALLOY_IMPLEMENTATION.md:curl-auth-user:313
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:ALLOY_IMPLEMENTATION.md:curl-auth-user:350
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:ALLOY_IMPLEMENTATION.md:curl-auth-user:353
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:tests/acceptance/observability-pipeline/test-dashboard-validation.sh:curl-auth-user:238
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:tests/acceptance/observability-pipeline/test-dashboard-validation.sh:curl-auth-user:267
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:tests/acceptance/observability-pipeline/test-dashboard-validation.sh:curl-auth-user:294
+f3e2fcccfccb211a143ab4ce4236f88cf22ec38e:tests/acceptance/observability-pipeline/test-dashboard-validation.sh:curl-auth-user:89
