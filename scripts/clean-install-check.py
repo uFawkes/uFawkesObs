@@ -7,7 +7,8 @@ Run it after the README's Quick Start, on Linux or macOS:
     python3 scripts/clean-install-check.py --soak-minutes 0  # look now
 
 It fails if a container is not running and healthy, if a default dashboard
-panel shows no data, or if an alert is firing once the soak ends. It only
+panel shows no data, or if an alert is firing once the soak ends. The disk
+alert is right, not a failure, when this machine's disk is that full. It only
 reads. Standard library only, so it needs nothing installed.
 """
 
@@ -18,6 +19,7 @@ import base64
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -52,6 +54,10 @@ MAY_BE_EMPTY = {
         "Top Endpoints with Client Errors (4xx)",
     ): "no client errors yet",
 }
+
+# Fires when the disk that holds ./data is over this full (ufawkesobs-self-monitoring.yml).
+DISK_ALERT = "UFawkesObsTempoStorageHigh"
+DISK_LIMIT = 0.8
 
 # The shortest range a default dashboard opens with. Some services only log when
 # they start, so a shorter look back misses them after the soak.
@@ -137,6 +143,19 @@ def bad_containers(containers: list) -> list:
 
 def firing(alerts: list) -> list:
     return sorted(a["labels"]["alertname"] for a in alerts if a["state"] == "firing")
+
+
+def disk_used(path: Path) -> float:
+    usage = shutil.disk_usage(path)
+    return 1 - usage.free / usage.total
+
+
+def false_alerts(names: list, used: float) -> list:
+    """Leaves out the disk alert when the machine's own disk really is that full."""
+    if DISK_ALERT not in names or used <= DISK_LIMIT:
+        return names
+    print(f"  {DISK_ALERT} is right: this disk is {used:.0%} full")
+    return [name for name in names if name != DISK_ALERT]
 
 
 def get_json(url: str, body: dict | None = None, auth: str = "") -> dict | list:
@@ -247,8 +266,11 @@ def main() -> int:
         ),
         report("every default panel has data", empty_panels(grafana, auth)),
         report(
-            "no alert is firing",
-            firing(get_json(f"{prometheus}/api/v1/alerts")["data"]["alerts"]),
+            "no false alert is firing",
+            false_alerts(
+                firing(get_json(f"{prometheus}/api/v1/alerts")["data"]["alerts"]),
+                disk_used(ROOT),
+            ),
         ),
     ]
     return 0 if all(results) else 1

@@ -102,6 +102,12 @@ def test_only_firing_alerts_count() -> None:
     assert check.firing(alerts) == ["F"]
 
 
+def test_disk_alert_is_a_problem_only_when_the_disk_has_room() -> None:
+    names = [check.DISK_ALERT, "Other"]
+    assert check.false_alerts(names, used=0.5) == names
+    assert check.false_alerts(names, used=0.94) == ["Other"]
+
+
 def test_optional_and_excused_names_exist_in_the_repo() -> None:
     """A renamed dashboard or panel must not leave a stale excuse behind."""
     import json

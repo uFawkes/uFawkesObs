@@ -254,7 +254,8 @@ groups:
           runbook_url: "https://github.com/paruff/uFawkesObs/blob/main/docs/runbooks/ufawkesobs-health.md#ufawkesobslokiingestiondropped"
 
       # "/" on Linux; on a Mac, Docker Desktop has no "/" and shows the Mac's disk as
-      # /host_mnt/Users. No absent() branch: a disk we can't read isn't a full one, and
+      # /host_mnt/Users, with byte counts far too large, so use only the ratio.
+      # No absent() branch: a disk we can't read isn't a full one, and
       # UFawkesObsServiceDown already covers node-exporter being down.
       - alert: UFawkesObsTempoStorageHigh
         expr: |
