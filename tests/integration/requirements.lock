@@ -11,7 +11,7 @@
 #   pip freeze | grep -viE '^pip==|^setuptools==|^wheel==' | sort > tests/integration/requirements.lock.txt
 #   deactivate && rm -rf /tmp/relock
 #
-# Generated: 2026-12-16
+# Generated: 2026-12-28
 certifi==2026.11.20
 charset-normalizer==3.5.3
 docker==7.2.0
@@ -22,7 +22,7 @@ pluggy==1.7.0
 Pygments==2.21.0
 pytest==9.2.0
 python-dotenv==1.2.4
-PyYAML==6.0.4
+PyYAML==6.0.5
 requests==2.34.2
 testcontainers==4.15.0
 typing_extensions==4.16.0

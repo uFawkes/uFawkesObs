@@ -17,7 +17,8 @@ from opentelemetry.exporter.otlp.proto.grpc._log_exporter import OTLPLogExporter
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.instrumentation.flask import FlaskInstrumentor
-from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
+from opentelemetry.instrumentation.logging.handler import LoggingHandler
+from opentelemetry.sdk._logs import LoggerProvider
 from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
@@ -69,7 +70,9 @@ log_provider.add_log_record_processor(
         OTLPLogExporter(endpoint=OTEL_ENDPOINT, insecure=OTEL_INSECURE)
     )
 )
-handler = LoggingHandler(level=logging.INFO, logger_provider=log_provider)
+handler = LoggingHandler(
+    level=logging.INFO, logger_provider=log_provider, log_code_attributes=True
+)
 logging.basicConfig(level=logging.INFO, handlers=[handler])
 logger = logging.getLogger(__name__)
 

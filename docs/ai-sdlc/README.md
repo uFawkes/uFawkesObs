@@ -72,6 +72,7 @@ then open its intent, spec or plan.
 | `audit-followups` | Remaining repository-audit findings: OTLP binding, local scripts, dead pre-commit hooks | - | - | [plan](audit-followups/plan.md) |
 | `audit-remediation` | Ponytail audit remediation across deploy workflow, DORA, telemetry, scripts and tests | - | - | [plan](audit-remediation/plan.md) |
 | `ocr-scan-remediation` | Triage and fix plan for the 2026-12-17 local OCR scan findings | - | - | [plan](ocr-scan-remediation/plan.md) |
+| `python-deps-2026-12` | Take the December Python updates in one change and update the lock files | - | - | [plan](python-deps-2026-12/plan.md) |
 
 ## Decisions
 
