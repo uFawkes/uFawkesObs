@@ -23,10 +23,12 @@ something when something is wrong. Everything else that is empty fails.
 
 | Criterion | Evidence | How |
 |---|---|---|
+| The disk alert is excused only on a disk that is really over 80% full | `test_disk_alert_is_a_problem_only_when_the_disk_has_room` | `make test-unit` |
 | Panel, container and alert rules are right | `tests/unit/test_clean_install_check.py` passes | `make test-unit` |
 | An excuse can't outlive its panel | The test fails if a listed dashboard or panel is gone | same file |
 | Works on a clean Linux machine | The `Live Acceptance` run | this PR, then nightly |
-| Works on a Mac | Same script after the README steps | by hand on macOS; **not done yet** |
+| Works on a Mac | Same script after the README steps | by hand on macOS: v1.2.0 failed on 2026-12-28, see below; a passing run is still to do |
+| The disk alert is right on Linux and on a Mac | `promtool test rules` with both hosts' mount points passes, and fails on v1.2.0's rule | `make validate-configs` |
 | AC-OBS-01 | A green `Live Acceptance` run on the released tag | after the panel and alert gaps are closed |
 
 ## Known result
@@ -34,6 +36,26 @@ something when something is wrong. Everything else that is empty fails.
 The first run fails, and it should: on `main` (4f14faa) 63 default panels are
 empty and two AI alerts fire. #840 and #841 fix them. This plan adds the
 check, not the fixes.
+
+## The Mac run of v1.2.0 (2026-12-28)
+
+The owner ran the README's steps on a Mac with Docker Desktop. Every container was healthy, and
+two checks failed after 30 minutes:
+
+- _Node Exporter / Disk Usage_ and _uFawkesObs Health / Tempo Host Filesystem Usage_ were empty.
+- `UFawkesObsTempoStorageHigh` was firing.
+
+One cause: all three read the disk at `/`, and Docker Desktop has none. The alert also fired when
+the disk was missing, not only when it was full. They now read `/` or `/host_mnt/Users`, where
+Docker Desktop shows the Mac's disk, and a missing disk no longer fires the alert.
+
+On that Mac, node-exporter reported the disk 93.6% used, and macOS itself said 93%. The byte
+counts were 256 times too large, so only the ratio can be used on a Mac. All three queries are
+ratios. With the disk that full the alert is right, so the check compares it with the machine's
+own disk and fails only when the alert is wrong.
+
+Other Docker hosts for a Mac (Colima, OrbStack, Rancher Desktop) may use another path. There the
+two panels stay empty.
 
 ## Follow-up
 
