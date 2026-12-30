@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1](https://github.com/uFawkes/uFawkesObs/compare/v1.2.0...v1.2.1) (2026-12-30)
+
+
+### Fixed
+
+* **deps:** import the OTel log handler from its new package ([#847](https://github.com/uFawkes/uFawkesObs/issues/847)) ([c648295](https://github.com/uFawkes/uFawkesObs/commit/c64829522b3e8b38ad48dfdde909a56c7747f0df))
+
+
+### Docs
+
+* **agents:** point repo references at the uFawkes org ([#834](https://github.com/uFawkes/uFawkesObs/issues/834)) ([6c06370](https://github.com/uFawkes/uFawkesObs/commit/6c06370c3924a31a3390808cb8493c210bb2353b))
+
+
+### Chores
+
+* **deps:** take the December Python updates and relock ([#844](https://github.com/uFawkes/uFawkesObs/issues/844)) ([b96eff9](https://github.com/uFawkes/uFawkesObs/commit/b96eff9284bb4ddecdaeebda5f1de359ae5c9215))
+
 ## [1.2.0](https://github.com/uFawkes/uFawkesObs/compare/v1.1.0...v1.2.0) (2026-12-28)
 
 
