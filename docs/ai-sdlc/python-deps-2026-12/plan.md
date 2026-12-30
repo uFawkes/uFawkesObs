@@ -23,3 +23,15 @@ does not resolve.
 - The ingestion service starts on the new lock, accepts a valid deployment
   event and reports it on `/metrics`.
 - Integration, acceptance, security and image scan jobs pass in CI.
+
+## Fix after merge: the generator did not start
+
+OpenTelemetry 1.46 removed `LoggingHandler` from `opentelemetry.sdk._logs`, so
+the telemetry generator failed on import and the post-merge acceptance run went
+red. The handler now lives in `opentelemetry-instrumentation-logging`; the app
+imports it from there and that package is pinned beside the other
+instrumentation.
+
+Verification: the app starts on the lock under Python 3.11 and answers, and
+"Acceptance Full (Post-Merge)", which pull requests do not run, is started on
+the fix branch by hand.
