@@ -13,7 +13,7 @@ echo "🚀 Starting Grafana integration test..."
 echo ""
 
 # Check if Grafana is already running
-if docker compose ps grafana 2> /dev/null | grep -q "Up"; then
+if grep -q "Up" < <(docker compose ps grafana 2> /dev/null); then
   echo "✅ Grafana is already running"
 else
   echo "Starting Grafana..."
@@ -25,7 +25,7 @@ echo "⏳ Waiting for Grafana to be ready..."
 
 while [ $ELAPSED -lt $TIMEOUT ]; do
   # Check container health
-  if docker compose ps grafana 2> /dev/null | grep -q "(healthy)"; then
+  if grep -q "(healthy)" < <(docker compose ps grafana 2> /dev/null); then
     echo "✅ Grafana container is healthy"
     break
   fi
@@ -160,7 +160,7 @@ fi
 echo ""
 
 # Test 4: Datasource Connectivity (if Prometheus is running)
-if docker compose ps prometheus 2> /dev/null | grep -q "Up"; then
+if grep -q "Up" < <(docker compose ps prometheus 2> /dev/null); then
   echo "🔍 Test 4: Datasource Connectivity"
 
   if command -v jq &> /dev/null; then

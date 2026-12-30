@@ -218,7 +218,7 @@ test_log_labels() {
   local missing_labels=""
 
   for label in "${expected_labels[@]}"; do
-    if echo "${labels}" | grep -q "${label}"; then
+    if grep -q "${label}" <<< "${labels}"; then
       echo -e "  ${GREEN}✓${NC} Label '${label}' present"
     else
       echo -e "  ${YELLOW}⚠${NC} Label '${label}' missing"

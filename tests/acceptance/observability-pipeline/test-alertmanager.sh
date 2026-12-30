@@ -98,7 +98,7 @@ test_prometheus_alertmanager_connection() {
   local response
   response=$(curl -s http://localhost:9090/api/v1/targets 2> /dev/null || echo "")
 
-  if echo "${response}" | grep -q "alertmanager"; then
+  if grep -q "alertmanager" <<< "${response}"; then
     echo -e "${GREEN}✅ Prometheus is configured to send alerts to Alertmanager${NC}"
     record_test_result "${test_id}" "PASS" "Prometheus connected to Alertmanager"
     return 0
@@ -118,7 +118,7 @@ test_alert_rules_loaded() {
   response=$(curl -s http://localhost:9090/api/v1/rules 2> /dev/null || echo "")
 
   # Check if rules are loaded
-  if echo "${response}" | grep -q '"type":"alerting"'; then
+  if grep -q '"type":"alerting"' <<< "${response}"; then
     local rule_count
     rule_count=$(echo "${response}" | grep -o '"type":"alerting"' | wc -l)
     echo -e "${GREEN}✅ Alert rules loaded: ${rule_count} rules found${NC}"
@@ -140,7 +140,7 @@ test_alertmanager_api() {
   local response
   response=$(curl -s http://localhost:9093/api/v2/alerts 2> /dev/null || echo "")
 
-  if [[ "${response}" == "[]" ]] || echo "${response}" | grep -q '\['; then
+  if [[ "${response}" == "[]" ]] || grep -q '\[' <<< "${response}"; then
     echo -e "${GREEN}✅ Alertmanager API is accessible${NC}"
     record_test_result "${test_id}" "PASS" "Alertmanager API working"
     return 0
@@ -163,7 +163,7 @@ test_alertmanager_config() {
   local response
   response=$(curl -s http://localhost:9093/metrics 2> /dev/null || echo "")
 
-  if echo "${response}" | grep -q 'alertmanager_config_last_reload_successful 1'; then
+  if grep -q 'alertmanager_config_last_reload_successful 1' <<< "${response}"; then
     echo -e "${GREEN}✅ Alertmanager configuration is valid${NC}"
     record_test_result "${test_id}" "PASS" "Configuration loaded successfully"
     return 0
@@ -185,7 +185,7 @@ test_grafana_alertmanager_datasource() {
   local grafana_pass="${GRAFANA_ADMIN_PASSWORD:-admin}"
   response=$(curl -s -u "${grafana_user}:${grafana_pass}" http://localhost:3000/api/datasources 2> /dev/null || echo "")
 
-  if echo "${response}" | grep -q '"type":"alertmanager"'; then
+  if grep -q '"type":"alertmanager"' <<< "${response}"; then
     echo -e "${GREEN}✅ Grafana has Alertmanager datasource configured${NC}"
     record_test_result "${test_id}" "PASS" "Grafana datasource configured"
     return 0
@@ -205,7 +205,7 @@ test_alert_routing() {
   local response
   response=$(curl -s http://localhost:9093/api/v2/status 2> /dev/null || echo "")
 
-  if echo "${response}" | grep -q 'route:'; then
+  if grep -q 'route:' <<< "${response}"; then
     echo -e "${GREEN}✅ Alert routing is configured${NC}"
     record_test_result "${test_id}" "PASS" "Alert routing configured"
     return 0

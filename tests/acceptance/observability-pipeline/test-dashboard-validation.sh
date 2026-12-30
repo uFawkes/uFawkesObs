@@ -71,7 +71,7 @@ check_infrastructure_ready() {
   local ready=0
 
   for service in "${services[@]}"; do
-    if docker compose ps "$service" | grep -q "Up"; then
+    if grep -q "Up" < <(docker compose ps "$service"); then
       echo -e "  ${GREEN}✓${NC} $service is running"
       ((ready++))
     else
