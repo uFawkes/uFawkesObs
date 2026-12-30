@@ -35,3 +35,12 @@ instrumentation.
 Verification: the app starts on the lock under Python 3.11 and answers, and
 "Acceptance Full (Post-Merge)", which pull requests do not run, is started on
 the fix branch by hand.
+
+## FastAPI 0.168.4 in DORA ingestion (#832)
+
+The pin moves in the source file and in the lock, so the image gets it. The
+lock also gains `opentelemetry-api`, which FastAPI needs and the December
+relock left out, so pip was choosing its version at build time.
+
+Verification: the lock installs with `--no-deps` and `uv pip check` passes, the
+service starts and takes an event, and `pytest tests/unit` passes.
