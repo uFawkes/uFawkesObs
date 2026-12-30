@@ -22,17 +22,17 @@ check_services_running() {
 
   local all_running=true
 
-  if ! docker compose ps otel-collector 2> /dev/null | grep -q "Up"; then
+  if ! grep -q "Up" < <(docker compose ps otel-collector 2> /dev/null); then
     echo "OTel Collector is not running"
     all_running=false
   fi
 
-  if ! docker compose ps prometheus 2> /dev/null | grep -q "Up"; then
+  if ! grep -q "Up" < <(docker compose ps prometheus 2> /dev/null); then
     echo "Prometheus is not running"
     all_running=false
   fi
 
-  if ! docker compose ps grafana 2> /dev/null | grep -q "Up"; then
+  if ! grep -q "Up" < <(docker compose ps grafana 2> /dev/null); then
     echo "Grafana is not running"
     all_running=false
   fi
@@ -77,7 +77,7 @@ start_monitoring_stack() {
   sleep 30
 
   # Verify services are running
-  if ! docker compose ps | grep -q "Up"; then
+  if ! grep -q "Up" < <(docker compose ps); then
     echo -e "${RED}❌ Services failed to start${NC}"
     docker compose logs --tail=50
     return 1
@@ -126,7 +126,7 @@ run_test_scenario() {
     "quick-check")
       echo -e "${BLUE}Running quick health check...${NC}"
       # Quick check: just verify endpoints are reachable and returning expected data
-      if curl -sf http://localhost:8888/metrics 2> /dev/null | grep -q "otelcol_process_uptime"; then
+      if grep -q "otelcol_process_uptime" < <(curl -sf http://localhost:8888/metrics 2> /dev/null); then
         echo -e "${GREEN}✅ OTel Collector metrics available${NC}"
       else
         echo -e "${RED}❌ OTel Collector metrics not available${NC}"

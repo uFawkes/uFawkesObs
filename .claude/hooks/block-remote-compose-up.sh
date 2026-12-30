@@ -22,7 +22,7 @@ if [ -z "$command" ]; then
   exit 0
 fi
 
-if printf '%s\n' "$command" | grep -qiE 'ssh[[:space:]].*docker([[:space:]]|-)compose.*\bup\b'; then
+if grep -qiE 'ssh[[:space:]].*docker([[:space:]]|-)compose.*\bup\b' <<< "$command"; then
   echo "BLOCKED: this runs 'docker compose up' on a remote host over SSH," >&2
   echo "bypassing deploy.yml's reviewed pipeline (env checks, health waits," >&2
   echo "post-deploy verification, auto-rollback on failure)." >&2

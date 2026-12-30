@@ -60,7 +60,7 @@ Anything not in that table is not enforced.
 
 | Tool | Version | Used for |
 | --- | --- | --- |
-| OpenCode | 2.1.2, in the `fawkes-space` 2.2.0 development image | Main development agent |
+| OpenCode | 2.6.5, in the `fawkes-space` 3.3.0 development image | Main development agent |
 | OpenCode in GitHub comments (`/oc`) | 1.18.32, pinned in `opencode.yml` | Works on issues when a maintainer comments. Models: Qwen3 Coder and Nemotron 3 Ultra on NVIDIA, or Gemini 2.5 Flash |
 | OpenCodeReview | 1.14.14, pinned in `ocr-review.yml` | Advisory pull request review. Model: Kimi K3.1 Pro on NVIDIA |
 | Claude Code in CI | 2.1.281, pinned in `agent-evals.yml` | Weekly test of the agent guardrails |
