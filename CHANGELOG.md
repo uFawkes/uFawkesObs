@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.2](https://github.com/uFawkes/uFawkesObs/compare/v1.2.1...v1.2.2) (2026-12-30)
+
+
+### Fixed
+
+* **prometheus:** read the Mac's disk, and stop its false alert ([#845](https://github.com/uFawkes/uFawkesObs/issues/845)) ([93d3aa8](https://github.com/uFawkes/uFawkesObs/commit/93d3aa85fb8464d8c0b13a9e76c63cc96680f042))
+
 ## [1.2.1](https://github.com/uFawkes/uFawkesObs/compare/v1.2.0...v1.2.1) (2026-12-30)
 
 
