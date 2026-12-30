@@ -23,7 +23,7 @@ attrs==26.1.0
 certifi==2026.11.20
 charset-normalizer==3.5.3
 coverage==7.18.0
-fastapi==0.168.3
+fastapi==0.168.4
 gherkin-official==43.1.1
 idna==3.22
 iniconfig==2.3.1
