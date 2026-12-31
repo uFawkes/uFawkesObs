@@ -515,7 +515,7 @@ jobs:
           if [ -n "${existing}" ]; then
             gh issue comment "${existing}" --repo "${{ github.repository }}" --body "${BODY}"
           else
-            gh issue create --repo "${{ github.repository }}" --title "${TITLE}" --body "${BODY}" --label bug
+            gh issue create --repo "${{ github.repository }}" --title "${TITLE}" --body "${BODY}" --label bug --label goal --label claude-code
           fi
 
       - name: "job-finish"

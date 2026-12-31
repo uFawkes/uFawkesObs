@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
 from typing import Any
 
 import pytest
@@ -424,3 +425,31 @@ def test_workflows_do_not_cancel_in_progress_acceptance_or_deploy() -> None:
             (PROJECT_ROOT / ".github" / "workflows" / name).read_text()
         )
         assert workflow["concurrency"]["cancel-in-progress"] is False, name
+
+
+def test_deploy_failure_issue_has_a_routing_label(tmp_path: pathlib.Path) -> None:
+    """The alert step's own shell, run against a stub `gh` with no open issue."""
+    steps = _load_workflow(DEPLOY_WORKFLOW_PATH)["jobs"]["deploy-compose-restart"][
+        "steps"
+    ]
+    script = next(s["run"] for s in steps if s.get("name") == "Alert on deploy failure")
+    script = script.replace("${{ github.repository }}", "o/r").replace(
+        "${{ github.run_id }}", "1"
+    )
+
+    log = tmp_path / "gh.log"
+    gh = tmp_path / "gh"
+    # "issue list" prints nothing, so the step takes the create path.
+    gh.write_text(f'#!/bin/sh\n[ "$2" = list ] || echo "$@" >> {log}\n')
+    gh.chmod(0o755)
+    done = subprocess.run(
+        ["bash", "-c", script],
+        capture_output=True,
+        text=True,
+        env={"PATH": f"{tmp_path}:/usr/bin:/bin"},
+    )
+
+    assert done.returncode == 0, done.stderr
+    out = log.read_text()
+    assert out.startswith("issue create")
+    assert "--label bug --label goal --label claude-code" in out

@@ -38,7 +38,10 @@ jobs:
             const issueTitle = 'Acceptance Full (Post-Merge) health guard';
             const consecutiveFailureThreshold = 2;
             const alertAfterHours = 24;
-            const labels = ['bug', 'github_actions'];
+            // uFawkes.dev's AC-SUITE-02 wants one routing label on every open issue.
+            const routingLabels = ['goal', 'claude-code'];
+            const otherRoutes = ['model:mimo-v2.6-flash', 'model:nemotron-3-ultra'];
+            const labels = ['bug', 'github_actions', ...routingLabels];
             const now = Date.now();
             const markerPrefix = '<!-- acceptance-full-health-guard';
 
@@ -176,6 +179,19 @@ jobs:
                   state: 'open',
                   body,
                 });
+                // A reopened issue keeps its old labels. Route it, unless
+                // someone already has: two routes fail the check too.
+                const isRouted = (trackingIssue.labels || []).some((label) =>
+                  ['goal', ...otherRoutes].includes(label.name)
+                );
+                if (!isRouted) {
+                  await github.rest.issues.addLabels({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: trackingIssue.number,
+                    labels: routingLabels,
+                  });
+                }
                 if (isNewAlert) {
                   await github.rest.issues.createComment({
                     owner: context.repo.owner,
