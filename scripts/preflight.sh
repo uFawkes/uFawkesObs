@@ -34,7 +34,9 @@ check_collector_ports() {
   for port in 4317 4318 8888; do
     holder=""
     if command -v lsof > /dev/null 2>&1; then
-      holder="$(lsof -nP -iTCP:"${port}" -sTCP:LISTEN -Fc 2> /dev/null | sed -n 's/^c//p' | head -n 1 || true)"
+      # The agent if it is among the listeners, else the first one.
+      holder="$(lsof -nP -iTCP:"${port}" -sTCP:LISTEN -Fc 2> /dev/null | sed -n 's/^c//p' \
+        | awk 'NR == 1 { first = $0 } /^otelcol/ { agent = $0 } END { print (agent ? agent : first) }' || true)"
     fi
     case "${holder}" in
       # A host process called otelcol is the agent. The stack's collector runs

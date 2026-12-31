@@ -117,6 +117,20 @@ def test_agent_is_reported_even_while_the_collector_runs(tmp_path):
 
 
 @pytest.mark.unit
+def test_agent_is_found_behind_another_listener(tmp_path):
+    """lsof can list Docker's forwarder ahead of the agent on the same port."""
+    with held(8888):
+        result, _ = run(
+            tmp_path,
+            [str(PREFLIGHT), "ports"],
+            collector_running=True,
+            holder="com.docke\\np43\\ncotelcol-c",
+        )
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "held by otelcol-c" in result.stdout
+
+
+@pytest.mark.unit
 def test_free_ports_pass(tmp_path):
     busy = [p for p in PORTS if listening(p)]
     if busy:
