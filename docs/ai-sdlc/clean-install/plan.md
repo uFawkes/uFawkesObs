@@ -60,3 +60,22 @@ two panels stay empty.
 ## Follow-up
 
 Add `Live Acceptance` to `live-checks.yml` in uFawkes.dev once it is on `main`.
+
+## Stop `make up` on a port clash
+
+The Mac agent (`deploy/mac-agent`) and the stack's collector both use 4317, 4318 and 8888.
+With the agent running, the collector couldn't serve them while `wait-healthy.sh` still got an
+answer on 8888. `make up`, `up-dora` and `up-full` now run `scripts/preflight.sh ports` before
+compose. It names each held port and says how to stop the agent and start it again. It changes
+no port, no compose file and nothing about the agent. The deploy workflow doesn't go through
+`make`, so it doesn't run this check.
+
+### Verification Strategy
+
+| Criterion | Evidence | How |
+|---|---|---|
+| A held port stops `make up` before compose starts | `tests/unit/test_preflight_ports.py` holds a real port; `docker` is a stub | `make test-unit` |
+| Re-running on a running stack still works | same file, stubbed running collector | `make test-unit` |
+| The agent is named while the collector container is up | same file, stubbed `lsof` | `make test-unit` |
+| With a real agent on a Mac | README steps with the agent loaded | not yet run |
+| Not covered | A non-default `OTLP_BIND_ADDRESS` is not read: the check probes `127.0.0.1`, where the agent listens | - |

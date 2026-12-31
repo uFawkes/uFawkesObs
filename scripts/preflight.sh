@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # preflight.sh — preflight gate for uFawkesObs
 # Run: ./scripts/preflight.sh
+#      ./scripts/preflight.sh ports   only the collector port check (`make up`)
 
 set -euo pipefail
 
@@ -21,6 +22,54 @@ fail() {
   printf "%b\n" "${RED}❌ ${NC} $*"
   failures=$((failures + 1))
 }
+
+# The collector publishes 4317, 4318 and 8888, and the Mac agent
+# (deploy/mac-agent) listens on the same ports. With the agent running, the
+# collector can't serve them, yet wait-healthy.sh still gets an answer on 8888
+# from the agent. No arrays: macOS runs this with Bash 3.2.
+check_collector_ports() {
+  local port holder ours held="" first=""
+  ours="$(docker compose --profile core ps -q --status running otel-collector 2> /dev/null || true)"
+
+  for port in 4317 4318 8888; do
+    holder=""
+    if command -v lsof > /dev/null 2>&1; then
+      holder="$(lsof -nP -iTCP:"${port}" -sTCP:LISTEN -Fc 2> /dev/null | sed -n 's/^c//p' | head -n 1 || true)"
+    fi
+    case "${holder}" in
+      # A host process called otelcol is the agent. The stack's collector runs
+      # in a container, so this holds even while that container is up.
+      otelcol*) ;;
+      *)
+        # Our own collector publishes these ports: re-running `make up` is fine.
+        if [ -n "${ours}" ]; then continue; fi
+        (exec 3<> "/dev/tcp/127.0.0.1/${port}") 2> /dev/null || continue
+        ;;
+    esac
+    held="${held}     ${port} (held by ${holder:-another process})\n"
+    first="${first:-${port}}"
+  done
+
+  [ -n "${held}" ] || return 0
+
+  printf "%b\n" "${RED}❌ ${NC} Not starting: the collector needs ports that are already in use:"
+  printf "%b" "${held}"
+  cat << EOF
+
+If you run the uFawkes Obs Mac agent (deploy/mac-agent), stop it and run make up again:
+     launchctl unload ~/Library/LaunchAgents/io.ufawkes.obs-agent.plist
+After make down, start it again:
+     launchctl load ~/Library/LaunchAgents/io.ufawkes.obs-agent.plist
+Otherwise, find what holds the port and stop it:
+     lsof -nP -iTCP:${first} -sTCP:LISTEN
+EOF
+  return 1
+}
+
+if [ "${1:-}" = "ports" ]; then
+  check_collector_ports
+  exit
+fi
 
 echo ""
 echo "Running preflight checks..."

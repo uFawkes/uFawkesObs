@@ -1,4 +1,4 @@
-.PHONY: help init check-env up up-apps up-dora up-full down logs status grafana-folder-descriptions validate-configs validate-compose lint-config smoke-telemetry test-unit test-integration test-conformance test-acceptance test-acceptance-smoke test-acceptance-full test-acceptance-chaos install-acceptance-deps install-integration-deps test ci-local pr lint-tools lint-workflows lint-dockerfiles validate-alertmanager validate-alloy scan-images release-preview eval-guardrails doctor validate pre-commit-run
+.PHONY: help init check-env check-ports up up-apps up-dora up-full down logs status grafana-folder-descriptions validate-configs validate-compose lint-config smoke-telemetry test-unit test-integration test-conformance test-acceptance test-acceptance-smoke test-acceptance-full test-acceptance-chaos install-acceptance-deps install-integration-deps test ci-local pr lint-tools lint-workflows lint-dockerfiles validate-alertmanager validate-alloy scan-images release-preview eval-guardrails doctor validate pre-commit-run
 
 # Grafana runs as UID 472
 GRAFANA_UID := 472
@@ -37,20 +37,24 @@ init:
 check-env:
 	./scripts/check-env.sh
 
+## check-ports: stop if another process holds a collector port (4317, 4318, 8888)
+check-ports:
+	./scripts/preflight.sh ports
+
 ## up: start the observability stack and demo app that emits metrics, logs, and traces
-up: check-env
+up: check-env check-ports
 	docker compose --profile core --profile apps up -d
 
 ## up-apps: alias of `up` (the apps profile is already in the default start)
 up-apps: up
 
 ## up-dora: start the core stack plus DORA metrics (self-contained, SQLite-only)
-up-dora: check-env
+up-dora: check-env check-ports
 	docker compose --profile core --profile dora up -d
 
 ## up-full: start core + apps + dora together -- matches Acceptance Full
 ## (Post-Merge) in CI exactly; use this before 'make test-acceptance-full'
-up-full: check-env
+up-full: check-env check-ports
 	docker compose --profile core --profile apps --profile dora up -d
 
 ## down: stop all services
