@@ -92,5 +92,5 @@ outcome you want, in a PR whose description says \`Closes #<this issue>\`, then
 continue with the \`spec\` stage. Humans decide the intent.
 
 _Opened by \`sigma-breach-intent.yml\` (uFawkesObs #602)._"
-  gh issue create --repo "$repo" --title "$title" --body "$body" --label intent
+  gh issue create --repo "$repo" --title "$title" --body "$body" --label intent --label goal --label claude-code
 done <<< "$rows"

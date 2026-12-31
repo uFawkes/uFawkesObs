@@ -22,6 +22,7 @@
 | Unsafe `team_id` never reaches `gh`  | Series skipped with a warning                        | `test_unsafe_team_id_is_skipped`                     |
 | Unreadable alert state is not "none" | Non-zero exit when Prometheus is unreachable         | `test_unreachable_prometheus_fails`                  |
 | Live path opens an issue             | An `intent` issue appears in a test repo             | `workflow_dispatch` after the owner sets the secrets |
+| The opened issue has a routing label | `--label goal --label claude-code` on the create    | `test_live_path_creates_issue_once_per_breach`       |
 
 ## Follow-up
 

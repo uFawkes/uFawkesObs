@@ -126,4 +126,6 @@ def test_live_path_creates_issue_once_per_breach(project_root, tmp_path):
     out = log.read_text()
     assert out.count("issue create") == 1
     assert "--repo paruff/demo" in out and "--label intent" in out
+    # Routed as it opens, so uFawkes.dev's AC-SUITE-02 stays green.
+    assert "--label goal --label claude-code" in out
     assert "sigma-breach: paruff/demo dora_cfr_ratio" in out
