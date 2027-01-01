@@ -37,7 +37,7 @@ repos:
   # Python — Ruff (lint + format, replaces flake8/black/isort)
   # ============================================================================
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff
         name: Lint Python with Ruff
@@ -81,7 +81,7 @@ repos:
   # Shell Linting (shellcheck-py mirror for offline use)
   # ============================================================================
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         name: Lint shell scripts with shellcheck
@@ -236,7 +236,7 @@ repos:
   # missing imports are ignored; tests are checked by running them.
   # ============================================================================
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.1
+    rev: v2.5.0
     hooks:
       - id: mypy
         name: Type-check Python (mypy)
